@@ -127,4 +127,4 @@ AdaptiveTeams is released under the [MIT License](LICENSE).
 
 ---
 
-<p align="center"><sub>Created by <strong>Little Genius Development</strong> — Little Genius Group of Companies.</sub></p>
+<p align="center"><sub>Created by <strong>Little Genius Development</strong> - Little Genius Group of Companies.</sub></p>
