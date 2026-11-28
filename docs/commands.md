@@ -1,6 +1,6 @@
 # Agent commands
 
-These are prompts to send to Claude Code. They are natural-language command templates, not built-in slash commands unless you create custom commands separately.
+The repository includes reusable Claude Code project commands in `.claude/commands/`. After copying them into a target project, invoke them as `/adaptive-init`, `/adaptive-work`, `/adaptive-status` and `/adaptive-review`. The prompt templates below can also be pasted directly into Claude Code.
 
 ## Initialize
 
