@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "Example project",
+    "mission_summary": "Replace this with a concise, non-sensitive mission summary."
+  },
+  "created_at": "2026-01-01T00:00:00Z",
+  "status": "locked",
+  "team_lead": {
+    "name": "team-lead",
+    "role": "Team Lead",
+    "responsibilities": ["planning", "coordination", "integration", "final review"]
+  },
+  "teammates": [
+    {
+      "name": "example-specialist",
+      "agent_id": "replace-with-real-agent-id",
+      "role": "Role selected after repository analysis",
+      "responsibilities": ["Define explicit responsibility boundaries"],
+      "allowed_paths": [],
+      "status": "active"
+    }
+  ],
+  "owner_approval": {
+    "initial_roster_approved": true,
+    "approval_reference": "Record the owner's approval context without storing private information."
+  },
+  "change_policy": "No membership, name, role or responsibility changes without explicit owner authorization."
+}
