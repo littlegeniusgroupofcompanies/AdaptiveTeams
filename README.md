@@ -58,7 +58,7 @@ Most agent-team setups make you decide the team before the AI understands the pr
 4. Enable Agent Teams as described in [installation](docs/installation.md).
 5. Start Claude Code and explicitly ask it to initialize AdaptiveTeams for that project.
 
-The first-run prompt is included in [commands](docs/commands.md).
+The first-run command is `/adaptive-init`; see [commands](docs/commands.md).
 
 ## The lifecycle
 
@@ -113,6 +113,7 @@ flowchart TD
 | [GitHub workflow](docs/github-workflow.md) | Branches, PRs and owner approvals |
 | [Security](docs/security.md) | Threat model and reporting |
 | [FAQ](docs/faq.md) | Common questions |
+| [Launch checklist](docs/launch-checklist.md) | Public release preparation |
 
 ## Contributing
 
