@@ -19,7 +19,7 @@ Set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in your environment or merge the pr
 
 Open Claude Code in the target project and send the initialization prompt from [Commands](commands.md#initialize).
 
-Claude analyzes the repository, independently chooses the team size and specialist roles, and creates the initial native team under your explicit `/adaptive-init` instruction. You do not have to choose roles or team size. Once created, it saves and validates the roster.
+Claude analyzes the repository, independently chooses the team size and specialist roles, then presents the roster for your approval. You do not have to choose roles or team size. Only after you approve does Claude create the native team, save and validate the roster.
 
 ## 5. Verify the lock
 
