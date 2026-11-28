@@ -2,7 +2,7 @@
 
 ## Does Claude decide the team size?
 
-Yes. During first initialization, Claude inspects the project and independently selects the smallest effective team and roles. It presents the proposed roster for owner approval before spawning.
+Yes. During first initialization, Claude inspects the project and independently selects the smallest effective team and roles. It presents the proposed roster and waits for the owner's explicit approval before spawning.
 
 ## Can the team change itself later?
 
