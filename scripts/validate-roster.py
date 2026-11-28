@@ -18,7 +18,7 @@ def main():
         fail(f"Cannot read valid JSON: {exc}")
     if not isinstance(data, dict):
         fail("Top-level roster must be an object.")
-    for key in ("schema_version", "project", "created_at", "status", "team_lead", "teammates", "owner_approval"):
+    for key in ("schema_version", "project", "created_at", "status", "team_lead", "teammates", "owner_authorization"):
         if key not in data:
             fail(f"Missing required field: {key}")
     if data["status"] != "locked":
@@ -47,9 +47,9 @@ def main():
         fail("Duplicate teammate/team-lead names found.")
     if len(ids) != len(set(ids)):
         fail("Duplicate agent_id values found.")
-    approval = data["owner_approval"]
-    if not isinstance(approval, dict) or approval.get("initial_roster_approved") is not True:
-        fail("owner_approval.initial_roster_approved must be true.")
+    authorization = data["owner_authorization"]
+    if not isinstance(authorization, dict) or authorization.get("initialization_authorized") is not True:
+        fail("owner_authorization.initialization_authorized must be true.")
     print(f"OK: {path} is structurally valid; status=locked; teammates={len(teammates)}.")
     print("Note: this validates the file only; it cannot verify the live Claude Code team.")
     return 0
