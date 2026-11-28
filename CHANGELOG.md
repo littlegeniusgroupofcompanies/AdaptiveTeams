@@ -4,6 +4,16 @@ All notable changes to AdaptiveTeams are documented here.
 
 ## Unreleased
 
+### Added
+- **Installation guide:** new sections on choosing a new repository or an existing project, and on what happens to branches after installing (the installer's `claude/...` branch, and why and how to merge it into your default branch).
+- **FAQ:** rewritten, with a **Problems and fixes** section covering:
+  - a missing variable or Agent `name` parameter;
+  - the installing session and older chats;
+  - keeping chat history with `claude --teleport`;
+  - missing commands, and a wrong default branch;
+  - unexpected teammates, and permission prompts;
+  - every validator error message.
+
 ### Corrected
 - **Web support:** the earlier note that Web sessions do not expose teammates was wrong. A fresh Web session with the variable set at start exposes the Agent `name` parameter. Failures came from sessions where the variable arrived after the session started: the installing session, or sessions older than the install.
 - **One-time setup:** the installation guide adds a Web cloud-environment setup so even the installing session can spawn teammates.

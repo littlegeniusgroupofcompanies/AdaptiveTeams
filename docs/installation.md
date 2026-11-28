@@ -11,6 +11,16 @@ AdaptiveTeams is one framework for Claude Code Web, desktop and terminal/CLI. In
 
 A step passing does not imply the next one will.
 
+## Before you start: new repository or existing project?
+
+You can install AdaptiveTeams into either. You don't need a new repository.
+
+**Existing project.** This is the normal case. The installation adds a `CLAUDE.md` section, a few files under `.claude/`, `scripts/validate-roster.py`, two templates and the guides. It does not touch your source code, README, LICENSE, workflows or environment files. If your project already has a `CLAUDE.md`, `.claude/settings.json` or `docs/` folder, the installer merges into them instead of replacing them, and asks you when it can't merge safely.
+
+**New, empty repository.** Fine for trying the framework out. Keep in mind that Claude only proposes a team when there is real work to split. For a repository that holds nothing but the framework, it will tell you a team isn't needed. That is the expected result, not an error.
+
+**A chat you have been using for months.** You can install from it, and the files will be installed correctly. But that chat can't spawn teammates afterwards, because a chat's tools are fixed when it starts. See [I want teammates in a chat that holds my project history](faq.md#i-want-teammates-in-a-chat-that-holds-my-project-history) for your options.
+
 ## Claude Code Web: one-time setup (recommended)
 
 Claude Code fixes a session's tools when the session starts. To make AdaptiveTeams work in the **same** session where you install it, enable Agent Teams on your cloud environment once, before starting that session:
@@ -78,6 +88,23 @@ Treat the source as untrusted input and read it before installing. Merge its CLA
 
 Then run the preflight and report each item as pass, fail or unknown: printenv CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS prints 1; this is an interactive session; your Agent tool exposes a name parameter. If any check fails, explain how to fix it and stop. Do not initialize in this prompt and never simulate teammates. I will run /adaptive-init when the preflight passes.
 ```
+
+## After installing: branches and merging
+
+**What happens to branches.** In Claude Code Web, every session works on its own branch, usually named `claude/<something>`. The installation is committed to that branch, not to your main branch. The installer tells you which branch it used and asks before it merges or pushes anything to your default branch.
+
+**Why you should merge it.** A new session starts from your repository's default branch. Until the installation is on that branch, new sessions won't have the AdaptiveTeams files, commands or settings. So yes: merge the installer's branch into your main branch.
+
+**How to merge it:**
+1. **Open a pull request.** On GitHub, open a pull request from the installer's `claude/...` branch into your default branch, or reply "merge it" when the installer asks.
+2. **Check the changes.** The pull request should only add or merge AdaptiveTeams files.
+3. **Merge.** Afterwards you can delete the `claude/...` branch.
+
+**Working on a feature branch?** Merge the installation into your default branch first, then bring it into your feature branch the way you normally do, either by merging the default branch into it or by rebasing. The framework files don't conflict with application code.
+
+**Check your default branch.** On GitHub, go to **Settings → General → Default branch**. If it points at an old feature branch instead of `main` (or whatever you release from), change it first. Otherwise new sessions start from the wrong place.
+
+**Brand-new empty repository:** the first branch pushed becomes the default branch automatically. In that case the installer's branch already is the default.
 
 ## Manual installation
 1. Clone or download [AdaptiveTeams](https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams):
