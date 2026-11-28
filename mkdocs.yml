@@ -40,8 +40,9 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - Quick start: quick-start.md
   - Installation: installation.md
+  - Working with agents: working-with-agents.md
+  - Quick start: quick-start.md
   - Commands: commands.md
   - Architecture: architecture.md
   - Governance: governance.md
