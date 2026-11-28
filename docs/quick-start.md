@@ -14,7 +14,7 @@ Use the [Installation guide](installation.md). Choose the Web/cloud prompt when 
 
 ## 3. Enable native Agent Teams
 
-Set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` for your surface. The committed `.claude/settings.json` covers terminal, desktop and single-repository cloud sessions. Cloud sessions with several repositories, and project threads, need the variable in the cloud environment's settings, followed by a new session. See [Enable native Agent Teams](installation.md#enable-native-agent-teams).
+Set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` for your surface **before the session starts**. In Claude Code Web, do the [one-time environment setup](installation.md#claude-code-web-one-time-setup-recommended). On terminal and desktop, the committed `.claude/settings.json` covers it.
 
 ## 4. Initialize
 

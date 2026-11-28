@@ -8,6 +8,7 @@ Create a project-aware team of real Claude Code Agent Team teammates. Claude, as
 ## How native Agent Teams work (facts this contract relies on)
 Source: [Agent Teams documentation](https://code.claude.com/docs/en/agent-teams). Re-check it when behavior differs.
 - Enabled only when `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` is set for the session, and only in an **interactive** session. Non-interactive runs (`-p`, Agent SDK) never spawn teammates.
+- A session's tools are fixed when the session starts. If the variable was not set at that moment, the Agent tool has no `name` parameter for the rest of that session, even if the variable appears later. For example, the session that installs AdaptiveTeams, or a session older than the install, cannot spawn teammates. (Observed on Claude Code 2.1.332 in Web sessions; consistent with how the CLI checks the flag.)
 - There is no separate team-creation tool. A teammate starts when the lead calls the **Agent tool with a `name` parameter** (not a fork, no `isolation`). The `name` parameter exists only while agent teams are enabled.
 - A team belongs to **one session**. Claude Code records it in `~/.claude/teams/session-<first 8 chars of session ID>/config.json` (under `$CLAUDE_CONFIG_DIR` if set), with a `members` array, and deletes that directory when the session ends. Teammates are not restored on resume. Agent IDs are therefore session-specific.
 - Teammates load `CLAUDE.md`, MCP servers and skills, but not the lead's conversation. They start in the lead's permission mode.
@@ -23,7 +24,7 @@ Each session that uses the team records what was actually spawned in `.claude/te
 Identify the surface from reliable runtime evidence: **Claude Code Web/cloud**, **desktop** or **terminal/CLI**. Do not infer it from the OS, repository layout or browser presence. Cloud sessions run in a remote container. `CLAUDE_CODE_REMOTE=true` has been observed there but is not a documented guarantee.
 
 How the variable reaches each surface:
-- **Web/cloud:** a committed `.claude/settings.json` `env` entry applies only to a session with **one** repository outside a project thread. Sessions with several repositories, and project threads, ignore it. Set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the cloud environment's environment variables, then start a new session. See [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web). Talk to the Team Lead in the main conversation. Give no terminal-only shortcuts.
+- **Web/cloud:** the most reliable setup is a one-time cloud environment variable: on claude.ai/code, open the environment selector under the message box (or, in a running session, the caret after the session title, then **Edit cloud environment**), select **Environment variables**, add `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`, and select **Save changes**. Every session started in that environment then has teammates from its first message, including the session that installs AdaptiveTeams and sessions with several repositories. Without it, the committed `.claude/settings.json` `env` enables teammates only for single-repository sessions (outside a project thread) that **start after** the file is on the branch the session clones, normally the default branch. See [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web). Talk to the Team Lead in the main conversation. Give no terminal-only shortcuts.
 - **Terminal/CLI and desktop:** both read the same settings files (`.claude/settings.json`, `.claude/settings.local.json`, `~/.claude/settings.json`) or a shell export. Use only controls the installed version actually exposes.
 
 ## Mandatory capability preflight
@@ -33,9 +34,16 @@ Run before proposing, spawning or recording anything. Report each step as pass, 
 3. **Spawn primitive:** your Agent tool schema exposes a `name` parameter.
 4. **Proof (after spawning):** a team `config.json` exists and lists every spawned teammate.
 
-If step 1 or 3 fails, native Agent Teams is **unavailable**. If step 2 is unknown, report it as **ambiguous**. Either way, stop before spawning or writing a roster, explain exactly what is missing and how the owner can fix it. Never simulate teammates with unnamed subagents, parallel tool calls, fictional identities or prose.
+If step 1 or 3 fails, native Agent Teams is **unavailable** in this session. Stop before spawning or writing a roster. Never simulate teammates with unnamed subagents, parallel tool calls, fictional identities or prose.
 
-If the variable is `1` but step 3 fails, setting the variable again will not help. On Web/cloud, tell the owner to run initialization and team work from an interactive local session instead: `claude` in a terminal, or a local session in the desktop app. **Known limitation (observed, Claude Code 2.1.332):** cloud sessions with `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` have not exposed the Agent tool's `name` parameter. Cloud sessions are driven by a host process rather than an interactive terminal, and the official docs say non-interactive and Agent SDK sessions never spawn teammates. The cloud docs nonetheless say teams can be enabled there, so treat this as unconfirmed and re-check on newer versions.
+If steps 1 and 3 pass but step 2 is unknown (common on Web), you may continue: step 4 decides. A named spawn in a non-interactive session runs as an ordinary subagent and produces no team config entry. If that happens, stop, write no roster, and report that this session cannot host teammates.
+
+When step 3 fails, tell the owner **why**, in plain words, and what happens next. Do not ask them to retry this session, and do not send Web users to a terminal by default.
+- **Variable is `1` now, but there is no `name` parameter:** the setting reached this session after it started. That happens when AdaptiveTeams was installed during this session, or when the session is older than the install. Setting the variable again will not help this session.
+- **Variable not set:** the setting was not present when the session started.
+- **In both cases, explain:**
+  - New sessions get teammates automatically once `.claude/settings.json` is on the branch they clone (single-repository sessions), or immediately if the one-time cloud environment variable is set.
+  - Offer the one-time setup steps so every future session works from its first message.
 
 ## Never start teammates by accident
 While agent teams are enabled, **any** named Agent call starts a teammate without confirmation. Pass `name` to the Agent tool **only** to spawn a teammate listed in the locked roster (or, during approved initialization, in the approved proposal). For ordinary delegation, call the Agent tool without `name`.

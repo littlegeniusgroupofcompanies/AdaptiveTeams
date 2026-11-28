@@ -37,10 +37,10 @@ Most agent-team setups make you decide the team before the AI understands the pr
 
 Install AdaptiveTeams once. Its instructions detect the active Claude Code surface and adapt setup and communication.
 
-- **Claude Code Web:** use the dedicated Web installation prompt. Single-repository sessions pick up the variable from the committed `.claude/settings.json`. Sessions with several repositories need `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the cloud environment's settings and a new session. Talk to the Team Lead in the main conversation.
+- **Claude Code Web:** do the one-time environment setup, then use the dedicated Web installation prompt. Without that setup, single-repository sessions pick up the variable from the committed `.claude/settings.json` once it is on the default branch. Talk to the Team Lead in the main conversation.
 - **Terminal/CLI and desktop:** both read the same settings files; the committed `.claude/settings.json` enables the variable. Use the controls your version supports.
 
-> **Web status:** on Claude Code 2.1.332, cloud sessions have not exposed native teammates even with the variable set. Install and review from Web; initialize and run team work from an interactive local terminal or desktop session. See the [FAQ](docs/faq.md#can-i-run-native-teams-in-claude-code-web-at-all).
+> **Claude Code Web:** enable Agent Teams once on your cloud environment so every session, including the first, can spawn teammates. See the [one-time setup](docs/installation.md#claude-code-web-one-time-setup-recommended).
 
 Agent Teams is experimental. Native teammates are spawned through the Agent tool's `name` parameter in interactive sessions; the variable alone does not prove that a session can do this. AdaptiveTeams runs an observable preflight and stops if it fails. It never simulates teammates.
 

@@ -11,6 +11,23 @@ AdaptiveTeams is one framework for Claude Code Web, desktop and terminal/CLI. In
 
 A step passing does not imply the next one will.
 
+## Claude Code Web: one-time setup (recommended)
+
+Claude Code fixes a session's tools when the session starts. To make AdaptiveTeams work in the **same** session where you install it, enable Agent Teams on your cloud environment once, before starting that session:
+
+1. On [claude.ai/code](https://claude.ai/code), open the environment selector under the message box. In a running session, select the caret after the session title, then **Edit cloud environment**.
+2. Select **Environment variables** and add:
+   ```text
+   CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
+   ```
+3. Select **Save changes**.
+
+Every session you start in that environment from then on can spawn teammates from its first message, in any repository, including sessions with several repositories. A session that was already running keeps the values it last read.
+
+> **Side effect:** while agent teams are enabled, any subagent Claude names starts as a teammate. AdaptiveTeams' `CLAUDE.md` restricts named calls to approved teammates. Other projects in the same environment have no such rule, so use a dedicated environment if that matters to you.
+
+If you skip this, AdaptiveTeams still works. The committed `.claude/settings.json` enables teammates in single-repository sessions that start **after** the installation is on the repository's default branch. The session that performs the installation cannot use teammates itself.
+
 ## Choose your installation prompt
 
 ### Claude Code Web prompt
@@ -31,18 +48,21 @@ INSTALL:
 5. Verify: parse the JSON files and run python3 scripts/validate-roster.py --example .claude/team-roster.example.json --session .claude/team-session.example.json if Python is available.
 
 AGENT TEAMS PREFLIGHT (report each item as pass, fail or unknown):
-6. Run printenv CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS. Print only that variable. If it is not 1: a cloud session with one repository applies the repo's committed .claude/settings.json env, but a session with several repositories or a project thread does not. Give me the exact steps to add CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 to this cloud environment's environment variables, then start a new session. Stop before initialization.
-7. Check that your Agent tool exposes a name parameter. That is how native teammates are spawned. If it is missing, native Agent Teams is unavailable here; say so and stop.
-8. If either check fails, finish and report the installation, but do not spawn teammates or create .claude/team-roster.json. Never simulate teammates.
+6. Run printenv CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS (print only that variable) and check whether your Agent tool has a name parameter. Claude Code fixes a session's tools when it starts. The .claude/settings.json you just installed cannot enable teammates in this session; only a variable present at session start can, such as the one-time cloud environment variable.
+7. If both are present, say the preflight passed and that I can run /adaptive-init-web in this session. Do not initialize in this prompt.
+8. If the name parameter is missing, explain in one short message why this session cannot spawn teammates: the setting arrived after it started, or was never present. Explain what happens next: new single-repository sessions get teammates automatically once these files are on the default branch, and setting CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 once in the cloud environment's Environment variables makes every new session ready from its first message. Give me those steps. Do not tell me to retry this session. Do not spawn teammates, create .claude/team-roster.json or simulate teammates.
 
-Do not initialize in this prompt. When the preflight passes, I will run /adaptive-init-web. Report separately: files installed, validation result, variable, Agent name parameter, and anything blocked. Use the main conversation; do not give me terminal-only keyboard shortcuts.
+FINISH:
+9. Commit the installation. Tell me which branch it is on and whether it is the default branch. If it is not, ask me before merging or pushing to the default branch, because new sessions only read files on the branch they clone.
+
+Report separately: files installed, validation result, variable, Agent name parameter, branch status, and anything blocked. Use the main conversation; do not give me terminal-only keyboard shortcuts.
 ```
 
 **Web setup notes**
 - **Several repositories or a project thread:** the repository's `.claude/settings.json` `env` is ignored. Set the variable in the cloud environment's **environment variables**.
-- **One repository, outside a project:** the committed `.claude/settings.json` from this framework enables the variable automatically.
+- **One repository, outside a project:** the committed `.claude/settings.json` from this framework enables the variable for sessions that start after it is on the branch they clone, normally the default branch.
 - **After changing environment variables:** start a **new** session. Running sessions do not pick up the change.
-- **Variable set but no `name` parameter on the Agent tool:** native teammates cannot be spawned in that session. **Known limitation (observed, Claude Code 2.1.332):** cloud sessions with `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` have not exposed the Agent tool's `name` parameter. Cloud sessions are driven by a host process rather than an interactive terminal, and the official docs say non-interactive and Agent SDK sessions never spawn teammates. The cloud docs nonetheless say teams can be enabled there, so treat this as unconfirmed and re-check on newer versions. Install from Web if convenient, but **initialize and run team work from an interactive local session**: `claude` in a terminal on a checkout of the repository, or a local session in the desktop app. The committed roster works the same in every session.
+- **Variable set but no `name` parameter on the Agent tool:** the variable arrived after that session started, typically because AdaptiveTeams was installed during it. That session cannot spawn teammates; sessions started afterwards can. The one-time setup above avoids this.
 
 See [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web), [cloud environments](https://code.claude.com/docs/en/cloud-environments) and [Settings in cloud sessions](https://code.claude.com/docs/en/settings#settings-in-cloud-sessions).
 
@@ -76,8 +96,8 @@ The documented experimental variable is `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`
 
 | Surface | Where to set it | Notes |
 |---|---|---|
-| Web/cloud, one repository | Committed `.claude/settings.json` `env` (included), or the environment's variables | Start a new session after changing environment variables |
-| Web/cloud, several repositories or a project thread | Cloud environment's environment variables only | The repository's `env` is ignored |
+| Web/cloud, one repository | The environment's variables (recommended, one-time), or the committed `.claude/settings.json` `env` (included) | Must be in place when the session starts. The settings file counts only once it is on the branch the session clones |
+| Web/cloud, several repositories or a project thread | Cloud environment's environment variables only | The repository's `env` is ignored. Must be in place when the session starts |
 | Terminal/CLI | `.claude/settings.json`, `.claude/settings.local.json`, `~/.claude/settings.json` or a shell export | Settings `env` changes apply without restart |
 | Desktop app | Same settings files as the terminal | Use controls your version shows |
 
@@ -104,7 +124,7 @@ The variable is necessary but not sufficient. Before proposing a team, Claude ch
 3. The Agent tool exposes a `name` parameter. There is no separate team-creation tool.
 4. After spawning, `~/.claude/teams/session-<id>/config.json` lists every teammate.
 
-If check 1 or 3 fails, Claude stops. If check 2 is unknown, Claude stops and reports the result as ambiguous. It never substitutes ordinary subagents.
+If check 1 or 3 fails, Claude stops and explains why that session cannot spawn teammates. If only check 2 is unknown, which is common on Web, Claude continues, and check 4 decides. It never substitutes ordinary subagents.
 
 ## Initial roster approval
 
