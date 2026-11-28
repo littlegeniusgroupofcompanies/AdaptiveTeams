@@ -13,7 +13,7 @@ AdaptiveTeams is a governance-first workflow for Claude Code Agent Teams, design
 
 ## Core principle
 
-Claude should understand the project before deciding which specialists are needed. It independently designs the initial roster, explains each role and waits for the owner's explicit approval before creating teammates. The session must verify native Agent Teams capability; an ordinary subagent is not a teammate. Once the real team is created and recorded, membership and core responsibilities stay fixed until the owner explicitly authorizes a change.
+Claude should understand the project before deciding which specialists are needed. It independently designs the initial roster, explains each role and waits for the owner's explicit approval before creating teammates. The session must verify native Agent Teams capability; an ordinary subagent is not a teammate. Once the real team is created and recorded, membership and core responsibilities stay fixed until the owner explicitly authorizes a change. Native teams last one session, so later sessions spawn the same locked roster again. That is instantiation, not a change.
 
 ## The three promises
 

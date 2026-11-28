@@ -29,7 +29,8 @@ theme:
         name: Switch to light mode
 
 validation:
-  anchors: warn
+  links:
+    anchors: warn
 
 markdown_extensions:
   - admonition

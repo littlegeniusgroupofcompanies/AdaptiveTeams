@@ -22,4 +22,12 @@ Availability of specific rules depends on repository plan and ownership settings
 
 ## Roster tracking
 
-The generated `.claude/team-roster.json` may be committed if it contains no confidential project details. Review it first. Do not commit secrets, private file paths or customer information. A sanitized roster can be committed to make governance changes reviewable.
+Commit `.claude/team-roster.json`, the `.claude/agents/` definitions it references, and `.claude/team-change-log.md` after reviewing them. Committing makes governance changes reviewable in pull requests, and the validator's SHA-256 binding exposes roster edits that bypassed review. Do not commit secrets, private paths or customer information.
+
+`.claude/team-session.json` is per-session and gitignored. Its agent IDs mean nothing outside the session that created them.
+
+Consider adding the validator to the target project's CI:
+
+```bash
+python3 scripts/validate-roster.py .claude/team-roster.json
+```

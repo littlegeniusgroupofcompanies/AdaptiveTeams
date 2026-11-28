@@ -6,7 +6,8 @@
 - [ ] Confirm LICENSE, SECURITY, CONTRIBUTING, CODE_OF_CONDUCT and SUPPORT files.
 - [ ] Test the installation in a clean sample repository.
 - [ ] Confirm the native Agent Teams instructions match the current Claude Code release.
-- [ ] Run the roster validator and MkDocs strict build.
+- [ ] Run `python -m unittest discover -s tests -v`, the example validation and `mkdocs build --strict`.
+- [ ] Run the capability preflight in a real interactive session with Agent Teams enabled, and record the Claude Code version tested.
 - [ ] Add screenshots or a short demo only after testing the workflow.
 - [ ] Publish a tagged release with concise release notes.
 
