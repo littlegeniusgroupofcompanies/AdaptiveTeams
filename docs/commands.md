@@ -1,5 +1,7 @@
 # Agent commands
 
+For a one-prompt install that downloads this framework and then initializes it, follow the [Installation guide](installation.md). To learn how to communicate with teammates, see [Working with agents](working-with-agents.md).
+
 The repository includes reusable Claude Code project commands in `.claude/commands/`. After copying them into a target project, invoke them as `/adaptive-init`, `/adaptive-work`, `/adaptive-status` and `/adaptive-review`. The prompt templates below can also be pasted directly into Claude Code.
 
 ## Initialize
@@ -7,7 +9,7 @@ The repository includes reusable Claude Code project commands in `.claude/comman
 Use once per project, only when no locked roster exists:
 
 ```text
-Initialize AdaptiveTeams for this repository. Inspect the project mission, files, architecture, languages, tests, dependencies, risks and delivery goals before deciding the team. Independently choose the smallest effective native Claude Code Agent Team, with only the specialist roles justified by repository evidence. Independently select the smallest effective team and create the initial native Agent Team as authorized by this explicit command. Do not ask me to choose team size or roles or wait for a second approval. Report the chosen roster and rationale, verify actual membership, save .claude/team-roster.json, and run the roster validator. Lock membership, names, roles and responsibilities after successful verification. Do not simulate teammates or use ordinary subagents as substitutes. If native Agent Teams is unavailable, stop and explain.
+Initialize AdaptiveTeams for this repository. Inspect the project mission, files, architecture, languages, tests, dependencies, risks and delivery goals before deciding the team. Independently choose the smallest effective native Claude Code Agent Team, with only the specialist roles justified by repository evidence. Explain each proposed teammate, role, responsibilities, boundaries and expected deliverables. Wait for my approval of this initial roster before spawning anyone. After approval, create the real native Agent Team, verify the actual membership, save .claude/team-roster.json, and run the roster validator. Lock membership, names, roles and responsibilities after successful verification. Do not simulate teammates or use ordinary subagents as substitutes. If native Agent Teams is unavailable, stop and explain.
 ```
 
 ## Start work with the locked team
