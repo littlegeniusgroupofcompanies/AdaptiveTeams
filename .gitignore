@@ -12,9 +12,9 @@ venv/
 *.pem
 *.key
 
-# Local Claude session artifacts (review before committing any roster)
+# Local Claude settings and per-session AdaptiveTeams records
 .claude/settings.local.json
-.claude/team-roster.local.json
+.claude/team-session.json
 
 # MkDocs
 site/

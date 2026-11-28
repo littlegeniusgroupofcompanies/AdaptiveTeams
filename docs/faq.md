@@ -4,7 +4,7 @@
 Yes. AdaptiveTeams is one framework for Claude Code Web/cloud, desktop and terminal/CLI. It detects the active surface and adapts its instructions. Agent Teams is experimental, so each Web session must pass a real native capability check before initialization.
 
 ## What prompt should I use in Claude Code Web?
-Use the dedicated Web/cloud prompt in the [Installation guide](installation.md#claude-code-web--cloud--dedicated-prompt). It covers connected-repository installation, cloud environment setup, fresh sessions and native capability verification. Then run `/adaptive-init-web` or the surface-detecting `/adaptive-init`.
+Use the dedicated Web/cloud prompt in the [Installation guide](installation.md#claude-code-web-prompt). It covers connected-repository installation, cloud environment setup, fresh sessions and native capability verification. Then run `/adaptive-init-web` or the surface-detecting `/adaptive-init`.
 
 ## Why set CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 in Web?
 Agent Teams is experimental and disabled by default. Configure the variable in Claude Code Web's environment-variable settings, then start a fresh session. A project `.claude/settings.json` entry alone does not prove the cloud environment inherited it.

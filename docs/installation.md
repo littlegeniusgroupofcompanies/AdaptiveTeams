@@ -4,7 +4,7 @@ AdaptiveTeams is one framework for Claude Code Web, desktop and terminal/CLI. In
 
 ## Choose your installation prompt
 
-### Claude Code Web / cloud — dedicated prompt
+### Claude Code Web prompt
 
 Open a Claude Code Web session for the target GitHub repository and paste:
 
@@ -44,7 +44,7 @@ Use the main Web conversation to communicate with the Team Lead. Do not give me 
 
 See Anthropic's [Claude Code on the web guide](https://code.claude.com/docs/en/claude-code-on-the-web) and [Agent Teams guide](https://code.claude.com/docs/en/agent-teams).
 
-### Claude Code terminal / desktop — installation prompt
+### Terminal and desktop prompt
 
 Open Claude Code inside the target project and paste:
 

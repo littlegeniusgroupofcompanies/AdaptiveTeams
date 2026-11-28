@@ -28,6 +28,9 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
 
+validation:
+  anchors: warn
+
 markdown_extensions:
   - admonition
   - attr_list

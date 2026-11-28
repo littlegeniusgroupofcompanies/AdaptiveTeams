@@ -98,7 +98,10 @@ flowchart TD
 | [Commands](docs/commands.md) | Copy-ready prompts |
 | [Architecture](docs/architecture.md) | Surface detection and lifecycle |
 | [Governance](docs/governance.md) | Roster and approval rules |
+| [GitHub workflow](docs/github-workflow.md) | Branching, protection and roster tracking |
+| [Security](docs/security.md) | Security model and limits |
 | [FAQ](docs/faq.md) | Common questions |
+| [Launch checklist](docs/launch-checklist.md) | Pre-release checks |
 
 ## Contributing
 

@@ -21,7 +21,7 @@ Request a review:
 Ask the existing security specialist to review the authentication changes. Return findings with file paths, severity and evidence. Do not change anyone's role.
 ```
 
-If the Web session does not expose a real native Agent Team, ask Claude to report the missing capability. Ordinary subagents are not substitutes. Do not treat a text-only roster as an active team. If the variable is not enabled, configure `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in Web environment settings and start a fresh session. See the [Web installation prompt](installation.md#claude-code-web--cloud--dedicated-prompt).
+If the Web session does not expose a real native Agent Team, ask Claude to report the missing capability. Ordinary subagents are not substitutes. Do not treat a text-only roster as an active team. If the variable is not enabled, configure `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in Web environment settings and start a fresh session. See the [Web installation prompt](installation.md#claude-code-web-prompt).
 
 ## Claude Code terminal / CLI
 
