@@ -4,22 +4,22 @@
 
 - Claude Code installed and authenticated.
 - A project repository with a clear mission or task description.
-- A Claude Code version and surface that supports native Agent Teams.
-- Git installed if you intend to version the roster and policy files.
+- A Claude Code version and execution surface that supports native Agent Teams.
+- Git access if you intend to version the roster and policy files.
 
 ## 2. Install the framework
 
-Copy `CLAUDE.md`, the `.claude/` directory and any desired templates into the root of the project you want Claude to work on. Merge with existing files; do not overwrite existing project instructions blindly.
+Use the [Installation guide](installation.md). Choose the Web/cloud prompt when working in Claude Code Web, or the terminal/desktop prompt for those surfaces. Merge the framework into the target project; do not overwrite existing instructions or settings blindly.
 
 ## 3. Enable native Agent Teams
 
-Set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in your environment or merge the provided `.claude/settings.json` into your project settings. See [Installation](installation.md).
+Set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the environment supported by your surface. In Claude Code Web, configure it in the Web environment's environment-variable settings and start a fresh session. See [Installation](installation.md).
 
 ## 4. Initialize
 
-Open Claude Code in the target project and send the initialization prompt from [Commands](commands.md#initialize).
+Run `/adaptive-init` for automatic surface detection, or `/adaptive-init-web` in Web. Claude first verifies native team capability in the current session. If only ordinary subagents are available, initialization stops; no simulated team or roster is created.
 
-Claude analyzes the repository, independently chooses the team size and specialist roles, then presents the roster for your approval. You do not have to choose roles or team size. Only after you approve does Claude create the native team, save and validate the roster.
+When native capability is available, Claude analyzes the repository, independently chooses the team size and specialist roles, and presents the roster for your approval. You do not choose roles or team size. Only after approval does Claude create the native team, verify it, save and validate the roster.
 
 ## 5. Verify the lock
 
