@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "If AdaptiveTeams helps your work, please cite or link to the repository."
+title: "AdaptiveTeams"
+type: software
+repository-code: "https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams"
+license: MIT
