@@ -31,7 +31,7 @@ Most agent-team setups make you decide the team before the AI understands the pr
 
 1. **Understand first** — Claude inspects the repository, its mission, architecture, risks and requested outcome.
 2. **Design the team** — Claude independently proposes the smallest effective set of specialist teammates and clear responsibilities.
-3. **Initialize once** — after the owner starts the first-run initialization, Claude creates the real Claude Code Agent Team and records its roster.
+3. **Initialize once** — `/adaptive-init` authorizes Claude to choose and create the initial native team; the owner does not have to choose team size or roles.
 4. **Lock the roster** — names, membership, roles and responsibility boundaries stay fixed.
 5. **Work within the contract** — teammates coordinate, review and deliver within their assigned responsibilities.
 6. **Ask before changing governance** — adding, removing, replacing, renaming or materially reassigning a teammate requires explicit owner approval.
@@ -66,10 +66,7 @@ The first-run command is `/adaptive-init`; see [commands](docs/commands.md).
 flowchart TD
     A[Owner starts first-run initialization] --> B[Claude inspects project mission and repository]
     B --> C[Claude proposes team size, names, roles and boundaries]
-    C --> D{Owner approves initial roster?}
-    D -- No --> E[Revise proposal; do not spawn]
-    E --> C
-    D -- Yes --> F[Create native Agent Team]
+    C --> F[Create native Agent Team]
     F --> G[Persist and validate roster]
     G --> H[Lock roster]
     H --> I[Execute tasks within assigned responsibilities]
