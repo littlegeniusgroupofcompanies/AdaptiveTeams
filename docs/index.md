@@ -2,7 +2,7 @@
 
 AdaptiveTeams is a governance-first workflow for Claude Code Agent Teams.
 
-**Created by Little Genius Development — Little Genius Group of Companies.**
+**Created by Little Genius Development - Little Genius Group of Companies.**
 
 ## Start here
 
