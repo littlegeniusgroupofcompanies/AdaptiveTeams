@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "policy_name": "AdaptiveTeams Owner-Controlled Roster",
+  "initialization": {
+    "project_analysis_required": true,
+    "claude_selects_team_size": true,
+    "claude_selects_roles": true,
+    "owner_approval_required_before_spawn": true,
+    "native_agent_teams_only": true,
+    "save_roster_after_verified_creation": true
+  },
+  "locked_roster": {
+    "membership_locked": true,
+    "names_locked": true,
+    "roles_locked": true,
+    "responsibilities_locked": true,
+    "owner_authorization_required_for_change": true
+  },
+  "approval_gates": [
+    "remote_push",
+    "merge",
+    "release",
+    "deployment",
+    "protected_branch_changes",
+    "repository_permissions",
+    "secrets_changes",
+    "destructive_operations",
+    "production_data_changes",
+    "team_membership_or_role_changes"
+  ],
+  "fallback": {
+    "if_agent_teams_unavailable": "stop_and_explain",
+    "do_not_simulate_teammates": true
+  }
+}
