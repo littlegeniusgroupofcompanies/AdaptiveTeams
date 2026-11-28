@@ -33,7 +33,7 @@ Most agent-team setups make you decide the team before the AI understands the pr
 
 1. **Understand first** — Claude inspects the repository, its mission, architecture, risks and requested outcome.
 2. **Design the team** — Claude independently proposes the smallest effective set of specialist teammates and clear responsibilities.
-3. **Initialize once** — `/adaptive-init` authorizes Claude to choose and create the initial native team; the owner does not have to choose team size or roles.
+3. **Initialize once** — `/adaptive-init` asks Claude to choose the initial native team; you approve the proposed roster before anyone is spawned.
 4. **Lock the roster** — names, membership, roles and responsibility boundaries stay fixed.
 5. **Work within the contract** — teammates coordinate, review and deliver within their assigned responsibilities.
 6. **Ask before changing governance** — adding, removing, replacing, renaming or materially reassigning a teammate requires explicit owner approval.
@@ -124,4 +124,4 @@ AdaptiveTeams is released under the [MIT License](LICENSE).
 
 ---
 
-<p align="center"><sub>Designed for deliberate collaboration between people and AI agents. The owner remains accountable and in control.</sub></p>
+<p align="center"><sub>Created by <strong>Little Genius Development</strong> — Little Genius Group of Companies.</sub></p>
