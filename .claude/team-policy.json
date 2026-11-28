@@ -5,7 +5,7 @@
     "project_analysis_required": true,
     "claude_selects_team_size": true,
     "claude_selects_roles": true,
-    "explicit_init_command_authorizes_initial_spawn": true,
+    "owner_approval_required_before_initial_spawn": true,
     "ask_owner_to_choose_team_size_or_roles": false,
     "native_agent_teams_only": true,
     "save_roster_after_verified_creation": true
