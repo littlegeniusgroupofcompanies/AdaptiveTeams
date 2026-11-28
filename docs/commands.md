@@ -1,15 +1,26 @@
 # Agent commands
 
-For a one-prompt install that downloads this framework and then initializes it, follow the [Installation guide](installation.md). To learn how to communicate with teammates, see [Working with agents](working-with-agents.md).
+For a one-prompt install, follow the [Installation guide](installation.md). It has separate Claude Code Web and terminal/desktop prompts. To learn how to communicate with teammates, see [Working with agents](working-with-agents.md).
 
-The repository includes reusable Claude Code project commands in `.claude/commands/`. After copying them into a target project, invoke them as `/adaptive-init`, `/adaptive-work`, `/adaptive-status` and `/adaptive-review`. The prompt templates below can also be pasted directly into Claude Code.
+After copying the commands into a target project, invoke:
+- `/adaptive-init` — detects Web, desktop or terminal and performs the matching capability preflight.
+- `/adaptive-init-web` — explicit Web/cloud initialization, including cloud environment and fresh-session checks.
+- `/adaptive-work`, `/adaptive-status` and `/adaptive-review` — use the existing locked team.
 
 ## Initialize
 
 Use once per project, only when no locked roster exists:
 
 ```text
-Initialize AdaptiveTeams for this repository. Inspect the project mission, files, architecture, languages, tests, dependencies, risks and delivery goals before deciding the team. Independently choose the smallest effective native Claude Code Agent Team, with only the specialist roles justified by repository evidence. Explain each proposed teammate, role, responsibilities, boundaries and expected deliverables. Wait for my approval of this initial roster before spawning anyone. After approval, create the real native Agent Team, verify the actual membership, save .claude/team-roster.json, and run the roster validator. Lock membership, names, roles and responsibilities after successful verification. Do not simulate teammates or use ordinary subagents as substitutes. If native Agent Teams is unavailable, stop and explain.
+Initialize AdaptiveTeams for this repository. Detect whether this is Claude Code Web/cloud, desktop or terminal/CLI. Verify that this session exposes real native Claude Code Agent Teams creation and coordination; an ordinary Agent/subagent tool or an environment variable alone is not proof. On Web, ensure CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 is set in the Web environment and start a fresh session if it was changed. If native capability is unavailable or ambiguous, stop without simulation or writing a roster. If available, inspect the project and independently choose the smallest effective native team. Explain each proposed teammate, role, responsibilities, boundaries and deliverables. Wait for my explicit approval before spawning anyone. After approval, create the real native team, verify actual membership, save .claude/team-roster.json and run the roster validator. Lock membership, names, roles and responsibilities only after successful verification.
+```
+
+## Initialize specifically in Claude Code Web
+
+Use `/adaptive-init-web` or paste:
+
+```text
+Initialize AdaptiveTeams in this Claude Code Web session. Check CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 in the Web environment settings; if missing, tell me to configure it and start a fresh session. Verify actual native Agent Teams creation and coordination capability, not just an ordinary Agent/subagent tool. If unavailable or ambiguous, stop without simulating teammates or creating a roster. If available, inspect this repository, propose the smallest effective team and wait for my explicit approval before spawning. After approval, create and verify the actual team, save .claude/team-roster.json and run the validator. Use the main Web conversation for Team Lead communication, not terminal shortcuts.
 ```
 
 ## Start work with the locked team

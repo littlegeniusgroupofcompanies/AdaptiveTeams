@@ -1,19 +1,19 @@
 # AdaptiveTeams
 
-AdaptiveTeams is a governance-first workflow for Claude Code Agent Teams.
+AdaptiveTeams is a governance-first workflow for Claude Code Agent Teams, designed to adapt to Web/cloud, desktop and terminal/CLI sessions.
 
 **Created by Little Genius Development - Little Genius Group of Companies.**
 
 ## Start here
 
-- [Installation](installation.md) — install AdaptiveTeams from its official GitHub source with one prompt.
-- [Working with agents](working-with-agents.md) — learn how to talk to the Team Lead and direct teammates.
+- [Installation](installation.md) — choose the dedicated Web/cloud or terminal/desktop prompt.
+- [Working with agents](working-with-agents.md) — learn how to talk to the Team Lead on each surface.
 - [Quick start](quick-start.md) — understand the first-run workflow.
-- [Governance](governance.md) — understand roster approval and the permanent lock rules.
+- [Governance](governance.md) — understand roster approval and lock rules.
 
 ## Core principle
 
-Claude should understand the project before deciding which specialists are needed. It independently designs the initial roster, explains each role and waits for the owner's explicit approval before creating teammates. Once the real team is created and recorded, membership and core responsibilities stay fixed until the owner explicitly authorizes a change.
+Claude should understand the project before deciding which specialists are needed. It independently designs the initial roster, explains each role and waits for the owner's explicit approval before creating teammates. The session must verify native Agent Teams capability; an ordinary subagent is not a teammate. Once the real team is created and recorded, membership and core responsibilities stay fixed until the owner explicitly authorizes a change.
 
 ## The three promises
 
