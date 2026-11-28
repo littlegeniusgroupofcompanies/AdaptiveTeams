@@ -16,7 +16,7 @@ When the owner explicitly invokes the AdaptiveTeams initialization command:
 2. Identify the capabilities genuinely needed. Do not assume a fixed team size or fixed role list.
 3. Independently choose the smallest effective team, including the Team Lead and the necessary specialist teammates. Avoid redundant roles and unnecessary token cost.
 4. Present a concise roster proposal: teammate name, role, scope, expected deliverables, dependencies and why the role is needed.
-5. The owner's explicit invocation of `/adaptive-init` authorizes Claude to create the initial team after analysis. Do not ask the owner to choose team size or specialist roles. Present the selected roster and rationale in the initialization report. Ask a clarifying question only if the project mission or a safety-critical constraint is genuinely ambiguous.
+5. Present the complete proposed roster to the owner, including teammate names, roles, responsibilities, boundaries and deliverables. Wait for the owner's explicit approval before spawning any teammates. The owner does not need to choose team size or specialist roles; Claude makes those decisions independently.
 6. Use Claude Code's native Agent Teams feature to create the actual teammates. Do not simulate teammates with prose, parallel subagents or fictional identities.
 7. Verify the real team membership and save the roster to `.claude/team-roster.json`. Include a schema version, project mission summary, creation timestamp, team lead, teammate identifiers/names, roles, responsibilities, allowed paths where known, and status `locked`.
 8. Run the roster validator. If creation or validation fails, report the exact failure and do not claim the roster is locked.
@@ -40,7 +40,7 @@ When new work does not fit the existing roster:
 4. If a roster change is necessary, state the exact proposed change and wait for explicit owner authorization.
 5. Record any approved change in `.claude/team-change-log.md`, then update the roster and validate it.
 
-The owner may explicitly authorize a one-time change or a new roster. Authorization must be unambiguous and specific enough to identify the change.
+The owner must explicitly approve the initial roster before spawning. The owner may also explicitly authorize a one-time change or a new roster. Authorization must be unambiguous and specific enough to identify the change.
 
 ## Work allocation
 
