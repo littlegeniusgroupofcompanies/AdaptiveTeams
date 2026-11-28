@@ -16,7 +16,7 @@ When the owner explicitly invokes the AdaptiveTeams initialization command:
 2. Identify the capabilities genuinely needed. Do not assume a fixed team size or fixed role list.
 3. Independently choose the smallest effective team, including the Team Lead and the necessary specialist teammates. Avoid redundant roles and unnecessary token cost.
 4. Present a concise roster proposal: teammate name, role, scope, expected deliverables, dependencies and why the role is needed.
-5. Obtain the owner's approval of the initial roster before spawning teammates. The owner has delegated the analysis and design decision, not approval of the proposed membership.
+5. The owner's explicit invocation of `/adaptive-init` authorizes Claude to create the initial team after analysis. Do not ask the owner to choose team size or specialist roles. Present the selected roster and rationale in the initialization report. Ask a clarifying question only if the project mission or a safety-critical constraint is genuinely ambiguous.
 6. Use Claude Code's native Agent Teams feature to create the actual teammates. Do not simulate teammates with prose, parallel subagents or fictional identities.
 7. Verify the real team membership and save the roster to `.claude/team-roster.json`. Include a schema version, project mission summary, creation timestamp, team lead, teammate identifiers/names, roles, responsibilities, allowed paths where known, and status `locked`.
 8. Run the roster validator. If creation or validation fails, report the exact failure and do not claim the roster is locked.
