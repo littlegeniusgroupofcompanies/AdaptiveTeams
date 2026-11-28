@@ -46,12 +46,13 @@ Agent Teams is experimental. Native teammates are spawned through the Agent tool
 
 ## Start here
 
-1. Open the [Installation guide](docs/installation.md) and choose the Web or terminal/desktop prompt.
+1. Open the [Installation guide](docs/installation.md). Install into your existing project; no new repository is needed. Choose the Web or terminal/desktop prompt.
 2. Claude retrieves the official framework and merges files without overwriting your project.
 3. Run `/adaptive-init` for automatic surface detection, or `/adaptive-init-web` in Claude Code Web.
 4. Claude checks native capability, inspects the project and proposes a justified roster.
-5. Approve the proposed roster before Claude creates teammates.
-6. Learn to communicate with the team in [Working with agents](docs/working-with-agents.md).
+5. In Claude Code Web, merge the installer's `claude/...` branch into your default branch so new sessions pick it up ([details](docs/installation.md#after-installing-branches-and-merging)).
+6. Approve the proposed roster before Claude creates teammates.
+7. Learn to communicate with the team in [Working with agents](docs/working-with-agents.md). If something doesn't work, check [Problems and fixes](docs/faq.md#problems-and-fixes).
 
 ## Lifecycle
 
@@ -107,7 +108,7 @@ flowchart TD
 | [Governance](docs/governance.md) | Roster and approval rules |
 | [GitHub workflow](docs/github-workflow.md) | Branching, protection and roster tracking |
 | [Security](docs/security.md) | Security model and limits |
-| [FAQ](docs/faq.md) | Common questions |
+| [FAQ](docs/faq.md) | Common questions, problems and fixes |
 | [Launch checklist](docs/launch-checklist.md) | Pre-release checks |
 
 ## Contributing
