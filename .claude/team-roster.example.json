@@ -21,9 +21,9 @@
       "status": "active"
     }
   ],
-  "owner_approval": {
-    "initial_roster_approved": true,
-    "approval_reference": "Record the owner's approval context without storing private information."
+  "owner_authorization": {
+    "initialization_command": "/adaptive-init",
+    "initialization_authorized": true
   },
   "change_policy": "No membership, name, role or responsibility changes without explicit owner authorization."
 }
