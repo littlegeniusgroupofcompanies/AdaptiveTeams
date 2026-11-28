@@ -1,5 +1,7 @@
 # AdaptiveTeams
 
+<p align="center"><img src="assets/adaptive-teams-banner.svg" alt="AdaptiveTeams — adaptive AI agent teams with owner-controlled governance" width="100%"></p>
+
 <p align="center">
   <strong>Let Claude build the team. Keep the owner in control.</strong>
 </p>
