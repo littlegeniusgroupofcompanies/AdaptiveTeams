@@ -4,7 +4,7 @@ AdaptiveTeams is a governance-first workflow for Claude Code Agent Teams.
 
 ## Core principle
 
-Claude should understand the project before deciding which specialists are needed. The owner approves the proposed initial roster. Once the real team is created and recorded, membership and core responsibilities stay fixed until the owner explicitly authorizes a change.
+Claude should understand the project before deciding which specialists are needed. Claude proposes the initial roster and waits for the owner's explicit approval before creating teammates. Once the real team is created and recorded, membership and core responsibilities stay fixed until the owner explicitly authorizes a change.
 
 ## The three promises
 
