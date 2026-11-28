@@ -21,9 +21,10 @@
       "status": "active"
     }
   ],
-  "owner_authorization": {
+  "owner_approval": {
     "initialization_command": "/adaptive-init",
-    "initialization_authorized": true
+    "initial_roster_approved": true,
+    "approval_reference": "Record the owner approval without private details."
   },
   "change_policy": "No membership, name, role or responsibility changes without explicit owner authorization."
 }
