@@ -19,6 +19,8 @@
 
 <p align="center">
   <a href="https://littlegeniusgroupofcompanies.github.io/AdaptiveTeams/">Documentation</a> ·
+  <a href="https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams/blob/main/docs/installation.md">Installation</a> ·
+  <a href="https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams/blob/main/docs/working-with-agents.md">Working with agents</a> ·
   <a href="https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams/blob/main/docs/quick-start.md">Quick start</a> ·
   <a href="https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams/blob/main/docs/commands.md">Commands</a> ·
   <a href="https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams/blob/main/SECURITY.md">Security</a> ·
@@ -54,11 +56,11 @@ Most agent-team setups make you decide the team before the AI understands the pr
 
 > AdaptiveTeams is a set of project instructions, policies, templates and validation helpers. It uses Claude Code's **native Agent Teams** feature; it does not pretend that ordinary subagents are teammates.
 
-1. Read the [Quick start](docs/quick-start.md).
-2. Review the [governance contract](docs/governance.md).
-3. Copy the starter files into the root of the project you want Claude to work on.
-4. Enable Agent Teams as described in [installation](docs/installation.md).
-5. Start Claude Code and explicitly ask it to initialize AdaptiveTeams for that project.
+1. Open the [Installation guide](docs/installation.md) and use its one-prompt installer from inside your target project.
+2. Claude retrieves the framework from this GitHub repository and merges the integration files without overwriting your project README or source files.
+3. Claude inspects the project and proposes a justified initial roster.
+4. Review and approve the proposed roster before Claude creates teammates.
+5. Learn how to communicate with the team in [Working with agents](docs/working-with-agents.md).
 
 The first-run command is `/adaptive-init`; see [commands](docs/commands.md).
 
@@ -105,7 +107,8 @@ flowchart TD
 |---|---|
 | [Overview](docs/index.md) | Project purpose and core principles |
 | [Quick start](docs/quick-start.md) | Get running in a project |
-| [Installation](docs/installation.md) | Enable native Agent Teams |
+| [Installation](docs/installation.md) | One-prompt installer and native Agent Teams setup |
+| [Working with agents](docs/working-with-agents.md) | How to talk to, direct and coordinate teammates |
 | [Commands](docs/commands.md) | Copy-ready prompts |
 | [Architecture](docs/architecture.md) | Team lifecycle and files |
 | [Governance](docs/governance.md) | Locked-roster rules and approval gates |
