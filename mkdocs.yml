@@ -1,0 +1,50 @@
+site_name: AdaptiveTeams
+site_description: Project-aware Claude Code Agent Teams with owner-controlled roster governance.
+site_url: https://littlegeniusgroupofcompanies.github.io/AdaptiveTeams/
+repo_url: https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams
+repo_name: littlegeniusgroupofcompanies/AdaptiveTeams
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Quick start: quick-start.md
+  - Installation: installation.md
+  - Commands: commands.md
+  - Architecture: architecture.md
+  - Governance: governance.md
+  - GitHub workflow: github-workflow.md
+  - Security: security.md
+  - FAQ: faq.md
