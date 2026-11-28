@@ -4,8 +4,11 @@ All notable changes to AdaptiveTeams are documented here.
 
 ## Unreleased
 
-### Known issues
-- On Claude Code 2.1.332, Web/cloud sessions with `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` did not expose the Agent tool's `name` parameter in two independent tests. Commands now direct owners to interactive local sessions instead of suggesting the variable be set again.
+### Corrected
+- **Web support:** the earlier note that Web sessions do not expose teammates was wrong. A fresh Web session with the variable set at start exposes the Agent `name` parameter. Failures came from sessions where the variable arrived after the session started: the installing session, or sessions older than the install.
+- **One-time setup:** the installation guide adds a Web cloud-environment setup so even the installing session can spawn teammates.
+- **Install prompt:** asks Claude to explain why a session can't spawn teammates instead of telling the user to retry, and to get the installation onto the default branch.
+- **Preflight:** an unknown interactive status no longer blocks a capable session. The team config check after spawning decides.
 
 ### Changed
 - **Roster schema 2.0:** the roster is a locked role contract with no agent IDs. Per-session agent IDs go in the gitignored `.claude/team-session.json`, bound to the roster by SHA-256.

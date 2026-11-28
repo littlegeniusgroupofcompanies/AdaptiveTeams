@@ -10,10 +10,15 @@ Use the [Web prompt](installation.md#claude-code-web-prompt) to install, then ru
 A cloud session reads the repository's `.claude/settings.json` `env` only when the session has **one** repository and is not a project thread. Sessions with several repositories, and project threads, ignore it. Add `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` to the cloud environment's environment variables and start a new session. See [Settings in cloud sessions](https://code.claude.com/docs/en/settings#settings-in-cloud-sessions).
 
 ## The variable is set, but Claude says it cannot create a team. Why?
+Usually the variable arrived after the session started; see [why the installing session can't spawn teammates](#why-cant-the-session-that-just-installed-adaptiveteams-spawn-teammates).
+
 Claude spawns native teammates through the Agent tool's `name` parameter in an **interactive** session. There is no separate team-creation tool. If the Agent tool has no `name` parameter, or the session is non-interactive (`-p`, Agent SDK), teammates cannot be spawned. AdaptiveTeams then stops without simulating a team or writing a roster.
 
-## Can I run native teams in Claude Code Web at all?
-Not reliably today. On Claude Code 2.1.332, cloud sessions with the variable set to `1` have not exposed the Agent tool's `name` parameter, so AdaptiveTeams stops at the preflight. The likely cause is that cloud sessions are host-driven rather than interactive, but that is unconfirmed: Anthropic's cloud docs say teams can be enabled there. Use Web to install and to review the repository. Run `/adaptive-init`, `/adaptive-work` and `/adaptive-review` from an interactive local terminal or a local desktop session. If you can reproduce this, report it to Anthropic with the Claude Code version.
+## Does Agent Teams work in Claude Code Web?
+Yes. A fresh Web session that has the variable when it starts shows the Agent tool's `name` parameter. The [one-time setup](installation.md#claude-code-web-one-time-setup-recommended) makes every session ready, including the one where you install AdaptiveTeams.
+
+## Why can't the session that just installed AdaptiveTeams spawn teammates?
+Claude Code fixes a session's tools when the session starts. The `.claude/settings.json` written during installation sets the variable, but too late for that session's Agent tool. Sessions started afterwards have teammates, once the files are on the default branch. With the one-time environment variable, even the installing session has them. The same applies to sessions that are older than the installation.
 
 ## Why is my team gone in a new session?
 Native teams belong to one session. Claude Code deletes the team config when the session ends and does not restore teammates on resume. The locked roster keeps the approved roles. `/adaptive-work` or `/adaptive-review` spawns exactly that roster again and records the new agent IDs in `.claude/team-session.json`. That is instantiation, not a roster change.

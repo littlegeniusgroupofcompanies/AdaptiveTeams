@@ -7,9 +7,10 @@ Initialize AdaptiveTeams for this repository. Follow `CLAUDE.md` (sections "Mand
 1. **Existing roster:** if `.claude/team-roster.json` exists, do not initialize. Run `python3 scripts/validate-roster.py .claude/team-roster.json`, report the result and point the owner to `/adaptive-status`. Stop.
 2. **Surface:** detect Web/cloud, desktop or terminal/CLI from runtime evidence and say what the evidence was.
 3. **Preflight steps 1–3:** check the variable (print only that variable), interactive session, and Agent tool `name` parameter. Report each as pass, fail or unknown.
-   - Variable missing on **Web**: if this session has several repositories or is a project thread, the repo's `.claude/settings.json` is not applied. Tell the owner to add `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` to the cloud environment's environment variables, or to use a single-repository session, then start a new session.
+   - **Web, no `name` parameter:** explain the cause as described in `CLAUDE.md` ("When step 3 fails"). Either the setting reached this session after it started, or it was never present. Say that new sessions get teammates automatically once `.claude/settings.json` is on the default branch (single-repository sessions), or immediately with the one-time cloud environment variable. Give those steps. Do not ask the owner to retry this session.
    - Variable missing on **terminal/desktop**: point to `.claude/settings.json` `env`, `.claude/settings.local.json` or a shell export, then restart.
-   - Variable is `1` but the Agent tool has no `name` parameter: on Web, the session cannot host native teams (see the known limitation in `CLAUDE.md`). Direct the owner to an interactive terminal or local desktop session. On terminal/desktop, check that the session is interactive (not `-p`) and that Claude Code is up to date.
+   - **Terminal/desktop, variable `1` but no `name` parameter:** the session is probably non-interactive (`-p`) or started before the variable was set. Restart it interactively, and update Claude Code if the problem persists.
+   - **Interactive status unknown, but variable and `name` present:** continue. The team config check after spawning (preflight step 4) decides.
    - On any failure or unknown: stop. Spawn nothing, write no roster, simulate nothing.
 4. **Analyze** the repository: mission, structure, languages, architecture, tests, dependencies, deployment, risks and requested outcome.
 5. **Decide:** if a single session or ordinary subagents fit better, recommend that with reasons and stop without a roster.
