@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible problem in AdaptiveTeams.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include secrets, private repository data or unredacted logs."
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: claude-version
+    attributes:
+      label: Claude Code version
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Claude Code surface
+      options: [Terminal, Desktop, Web, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or screenshots
+      description: Remove tokens, private paths, account identifiers and confidential content.
