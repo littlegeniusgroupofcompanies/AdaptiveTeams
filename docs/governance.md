@@ -2,9 +2,9 @@
 
 ## Initial formation
 
-The owner delegates initial analysis, design and formation through the explicit `/adaptive-init` command. Claude independently chooses team size, teammate names and specialist roles after inspecting the project, then creates the initial team without asking the owner to select roles or approve a second time. Claude reports the roster and rationale after creation.
+The owner starts the process through the explicit `/adaptive-init` command. Claude independently chooses the smallest effective team size, teammate names and specialist roles after inspecting the project. It then presents the complete roster proposal and waits for the owner's explicit approval before creating any teammates. The owner does not have to choose the team size or roles.
 
-This separates autonomous design from human authorization.
+This separates autonomous team design from human authorization to create the team.
 
 ## What becomes locked?
 
