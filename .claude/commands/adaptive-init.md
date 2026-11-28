@@ -9,6 +9,7 @@ Initialize AdaptiveTeams for this repository. Follow `CLAUDE.md` (sections "Mand
 3. **Preflight steps 1–3:** check the variable (print only that variable), interactive session, and Agent tool `name` parameter. Report each as pass, fail or unknown.
    - Variable missing on **Web**: if this session has several repositories or is a project thread, the repo's `.claude/settings.json` is not applied. Tell the owner to add `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` to the cloud environment's environment variables, or to use a single-repository session, then start a new session.
    - Variable missing on **terminal/desktop**: point to `.claude/settings.json` `env`, `.claude/settings.local.json` or a shell export, then restart.
+   - Variable is `1` but the Agent tool has no `name` parameter: on Web, the session cannot host native teams (see the known limitation in `CLAUDE.md`). Direct the owner to an interactive terminal or local desktop session. On terminal/desktop, check that the session is interactive (not `-p`) and that Claude Code is up to date.
    - On any failure or unknown: stop. Spawn nothing, write no roster, simulate nothing.
 4. **Analyze** the repository: mission, structure, languages, architecture, tests, dependencies, deployment, risks and requested outcome.
 5. **Decide:** if a single session or ordinary subagents fit better, recommend that with reasons and stop without a roster.

@@ -23,6 +23,8 @@ Ask the existing security specialist to review the authentication changes. Retur
 
 Teams belong to one session. In a new session, `/adaptive-work` spawns the locked roster again before starting work.
 
+**Current limitation:** on Claude Code 2.1.332, cloud sessions have not exposed native teammates even with the variable set. If the preflight reports no Agent `name` parameter, run team work from an interactive local terminal or a local desktop session. See the [FAQ](faq.md#can-i-run-native-teams-in-claude-code-web-at-all).
+
 If the Web session does not expose a real native Agent Team, ask Claude to report the missing capability. Ordinary subagents are not substitutes. Do not treat a text-only roster as an active team. If the variable is not set, add `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` to the cloud environment's environment variables (needed for sessions with several repositories) and start a new session. See the [Web installation prompt](installation.md#claude-code-web-prompt).
 
 ## Claude Code terminal / CLI
