@@ -42,7 +42,7 @@ Do not initialize in this prompt. When the preflight passes, I will run /adaptiv
 - **Several repositories or a project thread:** the repository's `.claude/settings.json` `env` is ignored. Set the variable in the cloud environment's **environment variables**.
 - **One repository, outside a project:** the committed `.claude/settings.json` from this framework enables the variable automatically.
 - **After changing environment variables:** start a **new** session. Running sessions do not pick up the change.
-- **Variable set but no `name` parameter on the Agent tool:** native teammates cannot be spawned in that session.
+- **Variable set but no `name` parameter on the Agent tool:** native teammates cannot be spawned in that session. **Known limitation (observed, Claude Code 2.1.332):** cloud sessions with `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` have not exposed the Agent tool's `name` parameter. Cloud sessions are driven by a host process rather than an interactive terminal, and the official docs say non-interactive and Agent SDK sessions never spawn teammates. The cloud docs nonetheless say teams can be enabled there, so treat this as unconfirmed and re-check on newer versions. Install from Web if convenient, but **initialize and run team work from an interactive local session**: `claude` in a terminal on a checkout of the repository, or a local session in the desktop app. The committed roster works the same in every session.
 
 See [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web), [cloud environments](https://code.claude.com/docs/en/cloud-environments) and [Settings in cloud sessions](https://code.claude.com/docs/en/settings#settings-in-cloud-sessions).
 

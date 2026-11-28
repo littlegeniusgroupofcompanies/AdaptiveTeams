@@ -35,6 +35,8 @@ Run before proposing, spawning or recording anything. Report each step as pass, 
 
 If step 1 or 3 fails, native Agent Teams is **unavailable**. If step 2 is unknown, report it as **ambiguous**. Either way, stop before spawning or writing a roster, explain exactly what is missing and how the owner can fix it. Never simulate teammates with unnamed subagents, parallel tool calls, fictional identities or prose.
 
+If the variable is `1` but step 3 fails, setting the variable again will not help. On Web/cloud, tell the owner to run initialization and team work from an interactive local session instead: `claude` in a terminal, or a local session in the desktop app. **Known limitation (observed, Claude Code 2.1.332):** cloud sessions with `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` have not exposed the Agent tool's `name` parameter. Cloud sessions are driven by a host process rather than an interactive terminal, and the official docs say non-interactive and Agent SDK sessions never spawn teammates. The cloud docs nonetheless say teams can be enabled there, so treat this as unconfirmed and re-check on newer versions.
+
 ## Never start teammates by accident
 While agent teams are enabled, **any** named Agent call starts a teammate without confirmation. Pass `name` to the Agent tool **only** to spawn a teammate listed in the locked roster (or, during approved initialization, in the approved proposal). For ordinary delegation, call the Agent tool without `name`.
 

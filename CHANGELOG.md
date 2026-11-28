@@ -4,6 +4,9 @@ All notable changes to AdaptiveTeams are documented here.
 
 ## Unreleased
 
+### Known issues
+- On Claude Code 2.1.332, Web/cloud sessions with `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` did not expose the Agent tool's `name` parameter in two independent tests. Commands now direct owners to interactive local sessions instead of suggesting the variable be set again.
+
 ### Changed
 - **Roster schema 2.0:** the roster is a locked role contract with no agent IDs. Per-session agent IDs go in the gitignored `.claude/team-session.json`, bound to the roster by SHA-256.
 - **Owner-approved governance change:** spawning the unchanged locked roster in a new session is instantiation, not a roster change (see `.claude/team-change-log.md`).
