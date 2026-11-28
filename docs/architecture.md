@@ -14,8 +14,8 @@
 1. Owner invokes initialization.
 2. Claude inspects project evidence.
 3. Claude chooses a justified team size and roles.
-4. Owner approves the proposed initial roster.
-5. Claude creates real native Agent Team teammates.
+4. Owner reviews and explicitly approves the proposed initial roster.
+5. Claude creates real native Agent Team teammates only after approval.
 6. Claude records actual membership and validates the roster.
 7. Team works within fixed responsibilities.
 8. A roster change is possible only after explicit owner authorization and an audit entry.
