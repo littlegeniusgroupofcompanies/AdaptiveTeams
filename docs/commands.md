@@ -1,50 +1,47 @@
 # Agent commands
 
-For a one-prompt install, follow the [Installation guide](installation.md). It has separate Claude Code Web and terminal/desktop prompts. To learn how to communicate with teammates, see [Working with agents](working-with-agents.md).
+For installation, see the [Installation guide](installation.md). To learn how to talk to teammates, see [Working with agents](working-with-agents.md).
 
-After copying the commands into a target project, invoke:
-- `/adaptive-init` — detects Web, desktop or terminal and performs the matching capability preflight.
-- `/adaptive-init-web` — explicit Web/cloud initialization, including cloud environment and fresh-session checks.
-- `/adaptive-work`, `/adaptive-status` and `/adaptive-review` — use the existing locked team.
+| Command | Purpose | Spawns teammates? | Changes roster? |
+|---|---|---|---|
+| `/adaptive-init` | First initialization on any surface | Only after your approval | Creates it once |
+| `/adaptive-init-web` | Same, with Claude Code Web checks | Only after your approval | Creates it once |
+| `/adaptive-work <task>` | Do work with the locked roster | Re-spawns the exact roster if this session has no team | Never |
+| `/adaptive-review [scope]` | Review changes with the locked roster | Re-spawns the exact roster if needed | Never |
+| `/adaptive-status` | Report roster, live team and progress | Never | Never |
+
+Each command stops and reports if the preflight fails, the roster is invalid or the live team differs from the roster. None of them substitute ordinary subagents for teammates.
+
+The prompts below are equivalents for sessions without the command files.
 
 ## Initialize
 
-Use once per project, only when no locked roster exists:
-
 ```text
-Initialize AdaptiveTeams for this repository. Detect whether this is Claude Code Web/cloud, desktop or terminal/CLI. Verify that this session exposes real native Claude Code Agent Teams creation and coordination; an ordinary Agent/subagent tool or an environment variable alone is not proof. On Web, ensure CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 is set in the Web environment and start a fresh session if it was changed. If native capability is unavailable or ambiguous, stop without simulation or writing a roster. If available, inspect the project and independently choose the smallest effective native team. Explain each proposed teammate, role, responsibilities, boundaries and deliverables. Wait for my explicit approval before spawning anyone. After approval, create the real native team, verify actual membership, save .claude/team-roster.json and run the roster validator. Lock membership, names, roles and responsibilities only after successful verification.
+Initialize AdaptiveTeams for this repository following CLAUDE.md. Detect the surface. Run the preflight and report each item as pass, fail or unknown: printenv CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS prints 1; this is an interactive session; your Agent tool exposes a name parameter. If any check fails, explain how to fix it and stop without simulating teammates or writing a roster. Otherwise inspect the project and decide whether a team is warranted. If it is, propose the smallest effective team with names, roles, responsibilities, allowed paths, dependencies, deliverables and reasons, and wait for my explicit approval. After approval, write agent definitions, spawn the teammates, confirm them in the team config.json, save .claude/team-roster.json and .claude/team-session.json, and run the validator with --session and --live.
 ```
 
-## Initialize specifically in Claude Code Web
-
-Use `/adaptive-init-web` or paste:
+## Work with the locked team
 
 ```text
-Initialize AdaptiveTeams in this Claude Code Web session. Check CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 in the Web environment settings; if missing, tell me to configure it and start a fresh session. Verify actual native Agent Teams creation and coordination capability, not just an ordinary Agent/subagent tool. If unavailable or ambiguous, stop without simulating teammates or creating a roster. If available, inspect this repository, propose the smallest effective team and wait for my explicit approval before spawning. After approval, create and verify the actual team, save .claude/team-roster.json and run the validator. Use the main Web conversation for Team Lead communication, not terminal shortcuts.
-```
-
-## Start work with the locked team
-
-```text
-Read CLAUDE.md and .claude/team-roster.json. Verify the roster against the actual active Agent Team. Keep every teammate, name, role and responsibility boundary unchanged. Plan and execute this task only within the locked team contract: [describe task]. Ask me before any approval-gated action.
+Read CLAUDE.md and validate .claude/team-roster.json. If this session has no verified team, spawn exactly the roster's teammates (same names, roles and agent types), record .claude/team-session.json and validate with --session and --live. Then plan and execute this task within the roster: [describe task]. Do not change the roster. Ask me before any approval-gated action.
 ```
 
 ## Status
 
 ```text
-Report the actual Agent Team roster, each teammate's current task, progress, blockers and deliverables. Compare it with .claude/team-roster.json. Do not modify membership, names, roles or responsibilities. If there is a mismatch, stop and report it.
+Without spawning or changing anything, validate .claude/team-roster.json, list the locked roster, check .claude/team-session.json against the live team with --live, and report each teammate's task, progress, blockers and next deliverable. Report any mismatch without repairing it.
 ```
 
 ## Review
 
 ```text
-Review the current changes against the task requirements, tests, security risks and existing project conventions. Use the existing locked team only. Do not change the roster. Report findings with file paths and evidence; do not claim checks passed unless they were run.
+Using the locked roster (instantiate it exactly if this session has no team), review the current changes against requirements, tests, security and conventions. Split the review by roster responsibilities. Report findings with file paths, severity and evidence, and mark each check as passed, failed, not run or blocked.
 ```
 
 ## Request a roster change
 
 ```text
-I am explicitly authorizing the following one-time change to the locked AdaptiveTeams roster: [describe exact teammate addition/removal/replacement/rename/role/responsibility change]. Explain the impact, update the change log and roster, validate it, and report the resulting roster. Do not make any other roster changes.
+I am explicitly authorizing the following one-time change to the locked AdaptiveTeams roster: [exact addition/removal/replacement/rename/role/responsibility/path change]. Explain the impact, update the agent definitions, roster and change log, validate, and report the resulting roster. Make no other roster changes.
 ```
 
-Only use the final command when you genuinely intend to authorize a roster change.
+Only use this prompt when you genuinely intend to authorize a roster change.

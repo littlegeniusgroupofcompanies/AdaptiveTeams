@@ -12,13 +12,14 @@ Search existing issues and discussions. For a bug report, include the Claude Cod
 2. Create a focused branch from the default branch.
 3. Keep changes small and explain the problem they solve.
 4. Update documentation and examples when behavior changes.
-5. Run the roster validator and any relevant checks.
+5. Run `python -m unittest discover -s tests -v`, `python scripts/validate-roster.py --example .claude/team-roster.example.json --session .claude/team-session.example.json` and `mkdocs build --strict`.
 6. Describe manual testing honestly; do not claim tests that were not run.
 7. Never include API keys, access tokens, private customer data or confidential repository content.
 
 ## Design principles
 
 - Native Claude Code Agent Teams; do not describe ordinary subagents as teammates.
+- Base claims about Claude Code behavior on the official documentation and cite it; mark observed-but-undocumented behavior as such.
 - Claude analyzes the project before proposing its initial team.
 - The initial team is project-specific and minimal, not a fixed preset.
 - After approval and creation, membership and core roles remain locked until the owner explicitly authorizes a change.

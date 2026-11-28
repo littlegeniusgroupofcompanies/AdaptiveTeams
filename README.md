@@ -27,7 +27,7 @@ Most agent-team setups make you decide the team before the AI understands the pr
 1. **Understand first** — Claude inspects the repository, mission, architecture, risks and requested outcome.
 2. **Design the team** — Claude independently proposes the smallest effective set of specialists.
 3. **Initialize once** — `/adaptive-init` detects the surface, verifies native capability and asks you to approve the roster before anyone is spawned.
-4. **Lock the roster** — membership, names, roles and responsibility boundaries stay fixed.
+4. **Lock the roster** — membership, names, roles and responsibility boundaries stay fixed. Native teams last one session; later sessions spawn the same locked roster again.
 5. **Work within the contract** — teammates coordinate and deliver within approved responsibilities.
 6. **Ask before changing governance** — roster changes require explicit owner authorization.
 
@@ -37,11 +37,10 @@ Most agent-team setups make you decide the team before the AI understands the pr
 
 Install AdaptiveTeams once. Its instructions detect the active Claude Code surface and adapt setup and communication.
 
-- **Claude Code Web:** use the dedicated Web installation prompt; configure `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in Web environment settings and start a fresh session. Talk to the Team Lead in the main conversation.
-- **Terminal/CLI:** use documented project/local environment setup and terminal controls supported by your version.
-- **Desktop:** use controls actually available in your installed version.
+- **Claude Code Web:** use the dedicated Web installation prompt. Single-repository sessions pick up the variable from the committed `.claude/settings.json`. Sessions with several repositories need `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the cloud environment's settings and a new session. Talk to the Team Lead in the main conversation.
+- **Terminal/CLI and desktop:** both read the same settings files; the committed `.claude/settings.json` enables the variable. Use the controls your version supports.
 
-Agent Teams is experimental. The environment variable alone does not prove a Web session exposes native team creation. AdaptiveTeams checks actual capability and stops if only ordinary subagents are available. It never simulates teammates.
+Agent Teams is experimental. Native teammates are spawned through the Agent tool's `name` parameter in interactive sessions; the variable alone does not prove that a session can do this. AdaptiveTeams runs an observable preflight and stops if it fails. It never simulates teammates.
 
 ## Start here
 
@@ -59,11 +58,15 @@ flowchart TD
  A[Owner starts initialization] --> B[Detect Web, desktop or terminal]
  B --> C[Verify native Agent Teams capability]
  C -->|Unavailable| D[Explain limitation; stop without simulation]
- C -->|Available| E[Inspect project and propose smallest effective team]
- E --> F[Owner approves roster]
- F --> G[Create native Agent Team]
- G --> H[Verify membership, save and validate roster]
- H --> I[Lock roster and execute work]
+ C -->|Available| E[Inspect project; decide if a team is warranted]
+ E -->|No team needed| N[Recommend single session; no roster]
+ E -->|Team warranted| P[Propose smallest effective team]
+ P --> F[Owner approves roster]
+ F --> G[Spawn native teammates]
+ G --> H[Verify in team config, save and validate roster]
+ H --> I[Execute work within locked roles]
+ S[Later session] --> R[Re-spawn exact locked roster and validate]
+ R --> I
  I --> J{Roster change needed?}
  J -->|No| I
  J -->|Yes| K[Explain impact and request owner authorization]
@@ -79,13 +82,15 @@ flowchart TD
 - Governance policy and explicit approval gates.
 - Native Agent Teams workflow, never simulated parallel agents.
 - Initialization, Web initialization, execution, status and review commands.
-- Roster template and validation helper.
+- Roster and session-record examples, teammate agent-definition template, and a tested validator.
 - Surface-specific installation and communication guides.
 
 ## Important limitations
 
 - Claude Code Agent Teams is experimental; availability and controls vary by version and surface. See the [official documentation](https://code.claude.com/docs/en/agent-teams).
 - Instructions and local validation are not a security boundary. Use GitHub branch protection, least-privilege credentials and human reviews.
+- Native teams belong to one session and are not restored on resume. The roster locks roles, not agent IDs.
+- Interactive sessions only: `-p` and Agent SDK runs never spawn teammates.
 - Claude must not claim a roster is locked until the real team exists and the roster has been saved and checked.
 
 ## Documentation
@@ -98,7 +103,10 @@ flowchart TD
 | [Commands](docs/commands.md) | Copy-ready prompts |
 | [Architecture](docs/architecture.md) | Surface detection and lifecycle |
 | [Governance](docs/governance.md) | Roster and approval rules |
+| [GitHub workflow](docs/github-workflow.md) | Branching, protection and roster tracking |
+| [Security](docs/security.md) | Security model and limits |
 | [FAQ](docs/faq.md) | Common questions |
+| [Launch checklist](docs/launch-checklist.md) | Pre-release checks |
 
 ## Contributing
 

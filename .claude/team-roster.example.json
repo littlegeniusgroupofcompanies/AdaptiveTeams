@@ -1,30 +1,32 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
+  "status": "example",
   "project": {
     "name": "Example project",
     "mission_summary": "Replace this with a concise, non-sensitive mission summary."
   },
   "created_at": "2026-01-01T00:00:00Z",
-  "status": "locked",
+  "owner_approval": {
+    "initial_roster_approved": false,
+    "approved_at": "2026-01-01T00:00:00Z",
+    "approval_reference": "Replace this with a non-private summary of the owner's explicit approval.",
+    "initialization_command": "/adaptive-init"
+  },
   "team_lead": {
     "name": "team-lead",
     "role": "Team Lead",
-    "responsibilities": ["planning", "coordination", "integration", "final review"]
+    "responsibilities": ["planning", "task allocation", "integration", "owner communication", "final review"]
   },
   "teammates": [
     {
       "name": "example-specialist",
-      "agent_id": "replace-with-real-agent-id",
-      "role": "Role selected after repository analysis",
-      "responsibilities": ["Define explicit responsibility boundaries"],
-      "allowed_paths": [],
-      "status": "active"
+      "role": "Replace with a role chosen after repository analysis",
+      "responsibilities": ["Replace with explicit responsibility boundaries"],
+      "deliverables": ["Replace with concrete deliverables"],
+      "allowed_paths": ["src/example/"],
+      "agent_type": "example-specialist",
+      "depends_on": []
     }
   ],
-  "owner_approval": {
-    "initialization_command": "/adaptive-init",
-    "initial_roster_approved": true,
-    "approval_reference": "Record the owner approval without private details."
-  },
-  "change_policy": "No membership, name, role or responsibility changes without explicit owner authorization."
+  "change_policy": "Membership, names, roles and responsibilities change only with explicit owner authorization. Spawning this exact roster in a new session is instantiation, not a change."
 }

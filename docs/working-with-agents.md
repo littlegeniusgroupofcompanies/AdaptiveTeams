@@ -21,15 +21,24 @@ Request a review:
 Ask the existing security specialist to review the authentication changes. Return findings with file paths, severity and evidence. Do not change anyone's role.
 ```
 
-If the Web session does not expose a real native Agent Team, ask Claude to report the missing capability. Ordinary subagents are not substitutes. Do not treat a text-only roster as an active team. If the variable is not enabled, configure `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in Web environment settings and start a fresh session. See the [Web installation prompt](installation.md#claude-code-web--cloud--dedicated-prompt).
+Teams belong to one session. In a new session, `/adaptive-work` spawns the locked roster again before starting work.
+
+If the Web session does not expose a real native Agent Team, ask Claude to report the missing capability. Ordinary subagents are not substitutes. Do not treat a text-only roster as an active team. If the variable is not set, add `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` to the cloud environment's environment variables (needed for sessions with several repositories) and start a new session. See the [Web installation prompt](installation.md#claude-code-web-prompt).
 
 ## Claude Code terminal / CLI
 
-Normally talk to the Team Lead in the main conversation. In supported terminal versions, Agent Teams includes teammate-selection and task-list controls. Documented shortcuts include **Shift+Down** to cycle through teammates and **Ctrl+T** to view the task list; availability varies by version/display mode. If direct teammate messaging is supported, send bounded instructions and ask for findings to be returned to the Team Lead. If shortcuts are unavailable, use the main conversation.
+Normally talk to the Team Lead in the main conversation. In the default **in-process** display mode, the teammates are listed in the agent panel below the prompt input. Current documented controls:
+- **Up/Down:** select a teammate.
+- **Enter:** open its transcript and message it directly.
+- **Escape:** clear the selection, or interrupt the teammate you are viewing.
+- **`x`:** stop the selected teammate.
+- **Ctrl+T:** toggle the shared task list.
+
+In **split-pane** mode (tmux or iTerm2, `teammateMode` setting), click into a teammate's pane instead. Controls change between versions; check the [Agent Teams guide](https://code.claude.com/docs/en/agent-teams#talk-to-teammates-directly). When messaging a teammate directly, give bounded instructions and ask for findings to go back to the Team Lead. Stopping or replacing a teammate affects the live team: tell the Team Lead, because a team that no longer matches the roster must be reported.
 
 ## Claude Code desktop
 
-Use the main conversation and team/task controls actually exposed by the installed desktop version. Do not assume terminal-only keyboard shortcuts apply. When unsure, ask the Team Lead to coordinate through native team messaging.
+The desktop app reads the same settings files as the terminal. Use the main conversation and the team and task controls your installed desktop version actually shows. Do not assume terminal keyboard shortcuts apply. When unsure, ask the Team Lead to coordinate through native team messaging.
 
 ## Give the Team Lead a clear task
 

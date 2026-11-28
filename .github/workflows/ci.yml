@@ -19,8 +19,12 @@ jobs:
           python-version: "3.x"
       - name: Compile Python helper
         run: python -m py_compile scripts/validate-roster.py
-      - name: Validate example roster
-        run: python scripts/validate-roster.py .claude/team-roster.example.json
+      - name: Run validator tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate example roster and session record
+        run: python scripts/validate-roster.py --example .claude/team-roster.example.json --session .claude/team-session.example.json
+      - name: Parse JSON files
+        run: for f in $(git ls-files '*.json'); do python -m json.tool "$f" > /dev/null || exit 1; done
       - name: Install documentation dependencies
         run: pip install -r requirements.txt
       - name: Build documentation

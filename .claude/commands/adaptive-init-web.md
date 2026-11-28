@@ -2,14 +2,15 @@
 description: Initialize AdaptiveTeams in Claude Code Web with cloud environment and native capability checks
 ---
 
-Initialize AdaptiveTeams in this Claude Code Web/cloud session only if no locked `.claude/team-roster.json` exists.
+Initialize AdaptiveTeams in this Claude Code Web/cloud session. Read `.claude/commands/adaptive-init.md` and follow it exactly, with these Web specifics:
 
-1. Confirm this is Claude Code Web/cloud using reliable runtime evidence. Read `CLAUDE.md`, `.claude/team-policy.json` and `docs/installation.md`.
-2. Check whether the Web environment has `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. A project `.claude/settings.json` entry does not prove the cloud environment has it. If missing, tell the owner to add the variable in Claude Code Web environment settings, save and start a fresh session. Stop initialization in this session.
-3. Verify that this session exposes real native Claude Code Agent Teams creation and coordination. An ordinary Agent/subagent tool is not sufficient; the environment variable alone is not proof.
-4. If native capability is unavailable or ambiguous, report the exact limitation and stop. Do not spawn ordinary subagents as substitutes, simulate teammates, or write `.claude/team-roster.json`.
-5. If capability is available, inspect the repository mission, structure, languages, architecture, tests, dependencies, risks and delivery requirements. Independently choose the smallest effective native team.
-6. Present names, roles, responsibilities, boundaries, dependencies and deliverables. Wait for explicit owner approval before spawning. Do not ask the owner to choose team size or roles.
-7. After approval, create the real native Agent Team, verify actual membership, save `.claude/team-roster.json`, run the validator and lock the roster only after successful verification.
+- **Confirm the surface** from runtime evidence (a remote cloud container; `CLAUDE_CODE_REMOTE=true` is observed in current cloud sessions but is not a documented guarantee). If this is not a cloud session, say so and use `/adaptive-init` instead.
+- **Variable:** run `printenv CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`. If it is not `1`:
+  - A session with **one** repository (outside a project thread) applies the repo's committed `.claude/settings.json` `env`.
+  - A session with **several** repositories, or a project thread, does not.
+  - Tell the owner to add `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` = `1` in the cloud environment's environment-variable settings (or use a single-repository session), save, and start a **new** session. A running session does not pick up the change. Stop here.
+- **Spawn primitive:** the Agent tool must expose a `name` parameter. If it does not, native Agent Teams is unavailable in this session even with the variable set. Report it and stop.
+- **Communication:** use the main conversation to talk to the Team Lead. Give no terminal-only keyboard shortcuts.
+- **Lifetime:** the team exists only for this cloud session. Later sessions instantiate the locked roster again with `/adaptive-work` or `/adaptive-review`.
 
-Use the main Web conversation to communicate with the Team Lead. Do not give terminal-only shortcuts as Web instructions. Report environment-variable, native-capability, proposal, approval, team-creation, membership-verification and roster-validation statuses separately.
+Report the variable, interactive session, spawn primitive, proposal, approval, spawn, membership verification and validator statuses separately. Never simulate teammates or write a roster without a verified native team.

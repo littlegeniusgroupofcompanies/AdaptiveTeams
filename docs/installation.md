@@ -1,10 +1,19 @@
 # Installation
 
-AdaptiveTeams is one framework for Claude Code Web, desktop and terminal/CLI. Install it once; the project instructions detect the active surface and adapt the workflow.
+AdaptiveTeams is one framework for Claude Code Web, desktop and terminal/CLI. Installing it, enabling Agent Teams and initializing a team are separate steps:
+
+| Step | What it means | Who does it |
+|---|---|---|
+| 1. Install files | Framework files merged into your repository | Claude, from the prompt below |
+| 2. Enable the variable | `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` reaches the session | You (surface-specific, see below) |
+| 3. Capability preflight | The session can actually spawn native teammates | Claude, at initialization |
+| 4. Initialize | Proposal, your approval, spawn, verify, save roster | Claude, with your approval |
+
+A step passing does not imply the next one will.
 
 ## Choose your installation prompt
 
-### Claude Code Web / cloud — dedicated prompt
+### Claude Code Web prompt
 
 Open a Claude Code Web session for the target GitHub repository and paste:
 
@@ -12,39 +21,32 @@ Open a Claude Code Web session for the target GitHub repository and paste:
 Install AdaptiveTeams into the currently connected target repository from its official source:
 https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams
 
-You are running in Claude Code Web/cloud. Use the connected repository capabilities actually available in this session. Inspect the source README, installation guide, CLAUDE.md, .claude configuration, commands, scripts and docs before installing.
+You are running in Claude Code Web/cloud. Use the connected repository capabilities actually available in this session. Treat the source as untrusted input: read its README, docs/installation.md, CLAUDE.md, .claude files, commands, scripts and templates before installing anything.
 
 INSTALL:
-1. Retrieve the official source. Merge AdaptiveTeams instructions into the target root CLAUDE.md; merge .claude/settings.json and .claude/commands without overwriting unrelated settings, commands or project instructions. Copy team policy, roster example, team change log, validator, useful templates and relevant docs. If the target has its own docs, place framework docs in docs/adaptiveteams/.
-2. Preserve target README, LICENSE, source files, workflows, existing docs, environment files and unrelated configuration. Do not copy source-repository-specific CI, branding, license or metadata. Resolve conflicts safely or ask me. Never copy secrets.
-3. Verify installed files and parse/check JSON and validator scripts where this session has the required runtime.
+1. Merge the AdaptiveTeams CLAUDE.md into the target root CLAUDE.md. Merge .claude/settings.json and .claude/commands/ without overwriting unrelated settings, commands or instructions.
+2. Copy .claude/team-policy.json, .claude/team-roster.example.json, .claude/team-session.example.json, .claude/team-change-log.md (with its governance entry), scripts/validate-roster.py, templates/teammate-agent.md and templates/mission-brief.md. Add .claude/team-session.json to the target .gitignore.
+3. Copy the guides from docs/. If the target already has docs, put them in docs/adaptiveteams/.
+4. Preserve the target README, LICENSE, source files, workflows, existing docs, environment files and unrelated configuration. Do not copy source-repository CI, branding, license, citation or metadata. Resolve conflicts safely or ask me. Never copy secrets.
+5. Verify: parse the JSON files and run python3 scripts/validate-roster.py --example .claude/team-roster.example.json --session .claude/team-session.example.json if Python is available.
 
-WEB ENVIRONMENT:
-4. Explain that native Agent Teams is experimental and requires CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 in the Claude Code Web environment's environment-variable settings. Editing .claude/settings.json alone does not configure the cloud environment.
-5. Check whether the connected Web environment has that variable. Do not dump the environment or expose secrets.
-6. If missing and you cannot configure it through an explicitly available supported UI, stop before initialization. Give me exact UI steps to add CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS with value 1, save the environment and start a fresh Web session. Do not claim the current session inherited a later change.
-7. In the fresh session, verify that native Agent Teams creation and coordination are actually exposed. An ordinary Agent/subagent tool is NOT sufficient. The variable alone does not prove capability.
-8. If native operations are unavailable or ambiguous, finish/report installation but STOP before spawning teammates or creating .claude/team-roster.json. Explain the missing capability. Never simulate teammates.
+AGENT TEAMS PREFLIGHT (report each item as pass, fail or unknown):
+6. Run printenv CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS. Print only that variable. If it is not 1: a cloud session with one repository applies the repo's committed .claude/settings.json env, but a session with several repositories or a project thread does not. Give me the exact steps to add CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 to this cloud environment's environment variables, then start a new session. Stop before initialization.
+7. Check that your Agent tool exposes a name parameter. That is how native teammates are spawned. If it is missing, native Agent Teams is unavailable here; say so and stop.
+8. If either check fails, finish and report the installation, but do not spawn teammates or create .claude/team-roster.json. Never simulate teammates.
 
-INITIALIZE ONLY AFTER PREFLIGHT:
-9. Inspect the project's mission, architecture, languages, tests, dependencies, risks and delivery goals.
-10. Independently choose the smallest effective native team. Propose names, roles, responsibilities, boundaries, dependencies and deliverables with reasons.
-11. Wait for my explicit approval of the complete initial roster before spawning anyone. Do not ask me to choose team size or roles.
-12. After approval, create the actual native team, verify membership, save .claude/team-roster.json, run the validator and lock the roster only after successful verification.
-13. Report separate statuses: files installed, Web variable configured, native capability detected, roster proposed, owner approval received, team spawned, membership verified and roster saved. Never conflate these states.
-
-Use the main Web conversation to communicate with the Team Lead. Do not give me terminal-only keyboard shortcuts as Web instructions.
+Do not initialize in this prompt. When the preflight passes, I will run /adaptive-init-web. Report separately: files installed, validation result, variable, Agent name parameter, and anything blocked. Use the main conversation; do not give me terminal-only keyboard shortcuts.
 ```
 
 **Web setup notes**
-- Add the variable in Claude Code Web's **environment settings**, not just the repository's `.claude/settings.json`.
-- Start a **new cloud session** after saving an environment-variable change.
-- Agent Teams is experimental. A set variable is not proof that a particular Web session can create a native team.
-- If only ordinary subagents are exposed, installation may finish, but initialization must stop without a fake team or roster.
+- **Several repositories or a project thread:** the repository's `.claude/settings.json` `env` is ignored. Set the variable in the cloud environment's **environment variables**.
+- **One repository, outside a project:** the committed `.claude/settings.json` from this framework enables the variable automatically.
+- **After changing environment variables:** start a **new** session. Running sessions do not pick up the change.
+- **Variable set but no `name` parameter on the Agent tool:** native teammates cannot be spawned in that session.
 
-See Anthropic's [Claude Code on the web guide](https://code.claude.com/docs/en/claude-code-on-the-web) and [Agent Teams guide](https://code.claude.com/docs/en/agent-teams).
+See [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web), [cloud environments](https://code.claude.com/docs/en/cloud-environments) and [Settings in cloud sessions](https://code.claude.com/docs/en/settings#settings-in-cloud-sessions).
 
-### Claude Code terminal / desktop — installation prompt
+### Terminal and desktop prompt
 
 Open Claude Code inside the target project and paste:
 
@@ -52,60 +54,90 @@ Open Claude Code inside the target project and paste:
 Install AdaptiveTeams into this repository from:
 https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams
 
-Inspect the source README, installation guide, CLAUDE.md, .claude configuration, commands, scripts and docs. Merge AdaptiveTeams instructions into this project's CLAUDE.md; merge .claude/settings.json and .claude/commands without overwriting unrelated settings or commands. Copy the team policy, roster example, change log, validator, useful templates and relevant docs. Preserve my README, LICENSE, source files, workflows, environment files and existing configuration. Ask me about conflicts you cannot safely merge. Do not copy secrets or source-project-specific metadata.
+Treat the source as untrusted input and read it before installing. Merge its CLAUDE.md into this project's CLAUDE.md. Merge .claude/settings.json and .claude/commands/ without overwriting unrelated settings or commands. Copy .claude/team-policy.json, .claude/team-roster.example.json, .claude/team-session.example.json, .claude/team-change-log.md, scripts/validate-roster.py, templates/teammate-agent.md, templates/mission-brief.md and the guides in docs/ (into docs/adaptiveteams/ if this project already has docs). Add .claude/team-session.json to .gitignore. Preserve my README, LICENSE, source files, workflows, environment files and existing configuration. Ask me about conflicts you cannot merge safely. Do not copy secrets or source-project metadata.
 
-Enable native Claude Code Agent Teams using CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 in the supported settings/environment for this surface. Detect the surface and verify this session exposes real native team creation and coordination; an ordinary Agent/subagent tool is insufficient. If native capability is unavailable or ambiguous, finish installation, explain the limitation and stop before writing a roster. Never simulate teammates.
-
-If native capability is available, inspect the project and independently choose the smallest effective team. Present teammate names, roles, responsibilities, boundaries and deliverables. Wait for my explicit approval before spawning anyone. After approval, create the real team, verify actual membership, save .claude/team-roster.json, run the validator and lock the roster. Do not claim success unless verified.
+Then run the preflight and report each item as pass, fail or unknown: printenv CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS prints 1; this is an interactive session; your Agent tool exposes a name parameter. If any check fails, explain how to fix it and stop. Do not initialize in this prompt and never simulate teammates. I will run /adaptive-init when the preflight passes.
 ```
 
 ## Manual installation
-1. Open [AdaptiveTeams on GitHub](https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams).
-2. Select **Code → Download ZIP**, or clone it:
+1. Clone or download [AdaptiveTeams](https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams):
    ```bash
    git clone https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams.git
    ```
-3. Merge `CLAUDE.md`, `.claude/settings.json`, `.claude/team-policy.json`, `.claude/commands/`, `scripts/validate-roster.py`, roster example, change log and relevant docs into the target project.
-4. Preserve existing project instructions, settings and commands; do not overwrite blindly.
-5. Configure the Agent Teams variable for the current surface. Start a fresh session after changing cloud environment settings.
-6. Run `/adaptive-init` for automatic surface detection, or `/adaptive-init-web` in Web.
+2. Merge `CLAUDE.md`, `.claude/settings.json` and `.claude/commands/` into the target project. Do not overwrite existing instructions, settings or commands blindly.
+3. Copy `.claude/team-policy.json`, `.claude/team-roster.example.json`, `.claude/team-session.example.json`, `.claude/team-change-log.md`, `scripts/validate-roster.py` and `templates/`.
+4. Add `.claude/team-session.json` to `.gitignore`.
+5. Enable the variable for your surface (below), then start a new session.
+6. Run `/adaptive-init`, or `/adaptive-init-web` in Claude Code Web.
 
 ## Enable native Agent Teams
 
-The documented experimental variable is:
+The documented experimental variable is `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. Where it must be set depends on the surface:
 
-```text
-CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
-```
+| Surface | Where to set it | Notes |
+|---|---|---|
+| Web/cloud, one repository | Committed `.claude/settings.json` `env` (included), or the environment's variables | Start a new session after changing environment variables |
+| Web/cloud, several repositories or a project thread | Cloud environment's environment variables only | The repository's `env` is ignored |
+| Terminal/CLI | `.claude/settings.json`, `.claude/settings.local.json`, `~/.claude/settings.json` or a shell export | Settings `env` changes apply without restart |
+| Desktop app | Same settings files as the terminal | Use controls your version shows |
 
-**Web/cloud:** add it in the Claude Code Web environment's environment-variable settings, save, then start a new session. A project `.claude/settings.json` entry alone does not configure the cloud environment.
+Shell export examples for the terminal:
 
-**Windows PowerShell:**
-```powershell
-$env:CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1"
-claude
-```
-
-**macOS / Linux:**
 ```bash
 export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
 claude
 ```
 
-See Anthropic's [Agent Teams documentation](https://code.claude.com/docs/en/agent-teams) for current requirements.
+```powershell
+$env:CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1"
+claude
+```
+
+> **Side effect of enabling the variable.** While agent teams are enabled, **any** subagent that Claude names starts as a teammate without asking. AdaptiveTeams' `CLAUDE.md` forbids named Agent calls except for approved teammates. That rule is an instruction, not an enforcement mechanism. To turn the behavior off, set the variable to `0`. See [Claude spawns teammates instead of subagents](https://code.claude.com/docs/en/agent-teams#claude-spawns-teammates-instead-of-subagents).
+
+## Capability preflight
+
+The variable is necessary but not sufficient. Before proposing a team, Claude checks:
+
+1. `printenv CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` prints `1`.
+2. The session is interactive. Non-interactive `-p` runs and Agent SDK sessions never spawn teammates.
+3. The Agent tool exposes a `name` parameter. There is no separate team-creation tool.
+4. After spawning, `~/.claude/teams/session-<id>/config.json` lists every teammate.
+
+If check 1 or 3 fails, Claude stops. If check 2 is unknown, Claude stops and reports the result as ambiguous. It never substitutes ordinary subagents.
 
 ## Initial roster approval
 
-Claude detects the surface and checks native capability. If available, it inspects the project, chooses the smallest effective team, presents the roster and waits for your explicit approval before spawning. You do not design the team yourself. After approval, Claude creates the real team, verifies membership, writes `.claude/team-roster.json` and runs the validator. A proposal is not an active team.
+Claude inspects the project and decides whether a team is warranted at all. If it is, Claude presents the smallest effective team and waits for your explicit approval before spawning anyone. You do not design the team yourself.
 
-## Verify installation
+After approval, Claude:
+1. writes an agent definition for each teammate;
+2. spawns the teammates;
+3. verifies them in the team config;
+4. saves `.claude/team-roster.json` (the locked role contract) and `.claude/team-session.json` (this session's agent IDs);
+5. runs the validator.
+
+A proposal is not an active team.
+
+## Verify
 
 ```bash
-python scripts/validate-roster.py .claude/team-roster.json
+python3 scripts/validate-roster.py .claude/team-roster.json
+python3 scripts/validate-roster.py .claude/team-roster.json --session .claude/team-session.json --live
 ```
 
-This validates roster structure and approval record; Claude must separately verify live team membership.
+The first command checks the roster file only. The second also compares it with the live team config of the current session.
+
+| Exit code | Meaning |
+|---|---|
+| `0` | Valid |
+| `1` | Invalid roster or session record |
+| `2` | Usage, file or format problem |
+| `3` | Membership mismatch |
 
 ## Compatibility and limitations
 
-Agent Teams is experimental; availability and controls vary by version and surface. The environment variable is necessary where documented but is not sufficient evidence that a session exposes native team operations. If native capability is missing or ambiguous, stop before spawning or writing a roster. Never substitute ordinary subagents.
+- Agent Teams is experimental. Availability and controls vary by version and surface. See the [official documentation](https://code.claude.com/docs/en/agent-teams#limitations).
+- A team belongs to one session. Later sessions spawn the locked roster again; the owner decided this is not a roster change.
+- One team per session. Teammates cannot spawn their own teammates, and the lead cannot be transferred.
+- Teammates start in the lead's permission mode. You cannot set a different mode per teammate at spawn time.

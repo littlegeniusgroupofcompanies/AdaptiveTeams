@@ -2,12 +2,23 @@
 description: Detect Claude Code surface, inspect this repository and propose its first AdaptiveTeams roster
 ---
 
-Initialize only if no locked `.claude/team-roster.json` exists.
+Initialize AdaptiveTeams for this repository. Follow `CLAUDE.md` (sections "Mandatory capability preflight" and "First initialization only"). It is authoritative where this command is shorter.
 
-First detect the execution surface (Claude Code Web/cloud, desktop or terminal/CLI) using reliable runtime evidence. Read `CLAUDE.md` and `.claude/team-policy.json`. Follow the matching surface workflow in `docs/installation.md` and `docs/working-with-agents.md`.
+1. **Existing roster:** if `.claude/team-roster.json` exists, do not initialize. Run `python3 scripts/validate-roster.py .claude/team-roster.json`, report the result and point the owner to `/adaptive-status`. Stop.
+2. **Surface:** detect Web/cloud, desktop or terminal/CLI from runtime evidence and say what the evidence was.
+3. **Preflight steps 1–3:** check the variable (print only that variable), interactive session, and Agent tool `name` parameter. Report each as pass, fail or unknown.
+   - Variable missing on **Web**: if this session has several repositories or is a project thread, the repo's `.claude/settings.json` is not applied. Tell the owner to add `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` to the cloud environment's environment variables, or to use a single-repository session, then start a new session.
+   - Variable missing on **terminal/desktop**: point to `.claude/settings.json` `env`, `.claude/settings.local.json` or a shell export, then restart.
+   - On any failure or unknown: stop. Spawn nothing, write no roster, simulate nothing.
+4. **Analyze** the repository: mission, structure, languages, architecture, tests, dependencies, deployment, risks and requested outcome.
+5. **Decide:** if a single session or ordinary subagents fit better, recommend that with reasons and stop without a roster.
+6. **Propose** the smallest effective team: names, roles, responsibilities, allowed paths, dependencies, deliverables and why each role is needed. Do not ask the owner to choose size or roles. Wait for explicit approval of the complete proposal.
+7. **After approval:**
+   1. Create `.claude/agents/<name>.md` per teammate from `templates/teammate-agent.md`.
+   2. Spawn each teammate with a named Agent call using that agent type.
+   3. Confirm the team `config.json` lists them (preflight step 4).
+   4. Write `.claude/team-roster.json` (schema 2.0, status `locked`, no agent IDs) and `.claude/team-session.json`.
+   5. Run `python3 scripts/validate-roster.py .claude/team-roster.json --session .claude/team-session.json --live`.
+8. **Report separately:** surface, variable, interactive, spawn primitive, proposal, approval, spawn, membership verification and validator result. If any step failed, say so, do not call the roster locked, and remove a roster you wrote in this run.
 
-**Mandatory native capability preflight:** verify that this session exposes real native Claude Code Agent Teams creation and coordination, not merely an ordinary Agent/subagent tool. On Web, check that `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` is configured in the cloud environment and that this session actually exposes native team operations. If the variable is missing, explain how to set it in Claude Code Web environment settings and ask the owner to start a fresh session. If native capability is unavailable or ambiguous, stop. Do not propose a fake team, spawn ordinary subagents as substitutes, or write a roster.
-
-If capability is available, inspect the repository mission, structure, languages, architecture, tests, dependencies, risks and delivery requirements. Independently choose the smallest effective native team. Present names, roles, responsibilities, boundaries and deliverables, with a reason for each role. Wait for the owner's explicit approval before spawning anyone. Do not ask the owner to choose team size or roles.
-
-After approval, create the real native team, verify actual membership, save `.claude/team-roster.json`, and run `python scripts/validate-roster.py .claude/team-roster.json` if available. Do not claim success unless verified. If a locked roster exists, stop and direct the owner to the status command. Never simulate teammates with subagents.
+Never pass `name` to the Agent tool except to spawn approved teammates.

@@ -1,0 +1,10 @@
+{
+  "schema_version": "2.0",
+  "session_team": "session-<first-8-chars-of-session-id>",
+  "verified_at": "2026-01-01T00:00:00Z",
+  "roster_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "members": [
+    {"name": "team-lead", "agent_id": "<lead-agent-id-from-team-config>", "role": "Team Lead"},
+    {"name": "example-specialist", "agent_id": "<agent-id-from-team-config>", "role": "Replace with a role chosen after repository analysis", "agent_type": "example-specialist"}
+  ]
+}

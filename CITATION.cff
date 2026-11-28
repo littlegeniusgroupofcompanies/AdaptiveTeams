@@ -4,9 +4,6 @@ title: "AdaptiveTeams"
 authors:
   - name: "Little Genius Development"
     affiliation: "Little Genius Group of Companies"
-authors:
-  - name: "Little Genius Development"
-    affiliation: "Little Genius Group of Companies"
 type: software
 repository-code: "https://github.com/littlegeniusgroupofcompanies/AdaptiveTeams"
 license: MIT
